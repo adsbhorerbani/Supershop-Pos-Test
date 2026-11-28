@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-slate-100">
 <head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real Dream SuperShop - POS, Scale Barcode & Loyalty System</title>
@@ -1291,31 +1292,38 @@
           }));
         }
       } catch (e) {
-        window.setUserRole('owner', {});
-      }
+      console.warn('Role check failed', e);
+      window.setUserRole('staff', {});
+    }
 
+    const onErr = (name) => (err) => {
+      console.warn(name + ' listener:', err.code);
+      setCloudBadge(false, err.code === 'permission-denied' ? 'No Permission' : 'Offline Mode');
+    };
+    // products
       unsubscribers.push(onSnapshot(collection(db, COL_PRODUCTS), { includeMetadataChanges: true }, (snap) => {
-        setCloudBadge(!snap.metadata.fromCache, snap.metadata.fromCache ? 'Offline Mode' : 'Cloud Synced');
-        if (!snap.empty) window.syncProductsFromCloud(snap.docs.map(d => d.data()));
-        else if (!snap.metadata.fromCache && window.products.length) window.products.forEach(p => window.cloudSaveProduct(p));
-      }));
+        /* ...আগের code একই... */
+      }, onErr('products')));
 
+    // sales
       unsubscribers.push(onSnapshot(collection(db, COL_SALES), (snap) => {
         if (!snap.empty) window.syncSalesFromCloud(snap.docs.map(d => d.data()));
-      }));
+      }, onErr('sales')));
 
+    // biz
       unsubscribers.push(onSnapshot(collection(db, COL_BIZ), (snap) => {
         if (!snap.empty) window.syncBizFromCloud(snap.docs.map(d => d.data()));
-      }));
+      }, onErr('biz')));
 
+    // shop settings
       unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'shop'), (snap) => {
         if (snap.exists()) window.syncShopConfigFromCloud(snap.data());
-      }));
+      }, onErr('shop')));
 
+    // tags settings
       unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'tags'), (snap) => {
         if (snap.exists()) window.syncTagConfigFromCloud(snap.data());
-      }));
-    });
+      }, onErr('tags')));
 
     window.appLogin = async (email, password) => {
       try { await signInWithEmailAndPassword(auth, email, password); return { ok: true }; }
