@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Dream SuperShop - POS, Cloud Stock & Sales Reports</title>
+  <title>Real Dream SuperShop - POS, Scale Barcode & Loyalty System</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -147,7 +147,7 @@
           <i data-lucide="shopping-basket" class="w-7 h-7"></i>
         </div>
         <h1 id="login-shop-name" class="text-xl font-bold text-slate-900">Real Dream SuperShop</h1>
-        <p class="text-xs text-slate-500 mt-1">SuperShop POS & Cloud Inventory System</p>
+        <p class="text-xs text-slate-500 mt-1">SuperShop POS, Weight Scale & Loyalty System</p>
       </div>
 
       <div id="login-checking" class="py-8 flex flex-col items-center gap-3 text-slate-500 text-sm">
@@ -191,7 +191,7 @@
         </div>
         <div class="min-w-0">
           <h1 id="topbar-store-name" class="text-base font-bold text-white tracking-tight leading-tight truncate">Real Dream SuperShop</h1>
-          <p id="topbar-store-tagline" class="text-[11px] text-slate-400 truncate mt-0.5">Grocery, Daily Needs & POS</p>
+          <p id="topbar-store-tagline" class="text-[11px] text-slate-400 truncate mt-0.5">Grocery, Scale & Loyalty POS</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 mt-3">
@@ -211,7 +211,7 @@
         <button type="button" class="pb-it pb-gb"><i data-lucide="shopping-cart"></i><span>Sales & POS</span><i data-lucide="chevron-right" class="pb-ch"></i></button>
         <div class="pb-kids">
           <button type="button" class="pb-kid on" data-t="pos" data-perm="pos">POS Counter</button>
-          <button type="button" class="pb-kid" data-t="findsize" data-perm="pos">Barcode Price & Stock Check</button>
+          <button type="button" class="pb-kid" data-t="findsize" data-perm="pos">Barcode & Scale Check</button>
           <button type="button" class="pb-kid" data-t="reports" data-perm="reports">Sales List & PDF</button>
           <button type="button" class="pb-kid" data-t="returns" data-perm="returns">Sales Return</button>
         </div>
@@ -239,7 +239,7 @@
         </div>
       </div>
 
-      <button type="button" class="pb-it" data-t="customers" data-perm="reports"><i data-lucide="users"></i><span>Customers</span></button>
+      <button type="button" class="pb-it" data-t="customers" data-perm="reports"><i data-lucide="award"></i><span>Customers & Loyalty</span></button>
       <button type="button" class="pb-it" data-t="due" data-perm="due"><i data-lucide="book-open"></i><span>Due Book (Baki Khata)</span></button>
 
       <div class="pb-g">
@@ -253,14 +253,14 @@
 
       <button type="button" class="pb-it" data-t="tax" data-perm="settings"><i data-lucide="percent"></i><span>Tax / VAT Setting</span></button>
       <button type="button" id="users-side-btn" class="pb-it hidden" data-t="users"><i data-lucide="user-cog"></i><span>Users & Permissions</span></button>
-      <button type="button" class="pb-it" data-t="settings" data-perm="settings"><i data-lucide="settings"></i><span>Shop Settings</span></button>
+      <button type="button" class="pb-it" data-t="settings" data-perm="settings"><i data-lucide="settings"></i><span>Shop, Scale & Loyalty</span></button>
     </div>
 
     <!-- Sidebar Bottom -->
     <div class="mt-auto p-3 border-t border-[#232733] space-y-2">
       <div class="flex items-center gap-2 text-xs text-emerald-400 font-semibold px-1">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Barcode Scanner Ready</span>
+        <span>Scale & Barcode Ready</span>
       </div>
       <button onclick="openAddProductModal()" class="perm-inv-edit w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
         <i data-lucide="plus" class="w-4 h-4"></i> Add New Product
@@ -300,7 +300,7 @@
         <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> POS Counter (F2)
       </button>
       <button type="button" onclick="openSizeFinder()" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg flex items-center gap-1.5">
-        <i data-lucide="search" class="w-3.5 h-3.5"></i> Price Check (F4)
+        <i data-lucide="search" class="w-3.5 h-3.5"></i> Price / Scale Check (F4)
       </button>
 
       <div class="ml-auto flex items-center gap-3">
@@ -344,8 +344,8 @@
               <div class="flex gap-2">
                 <div class="relative flex-1">
                   <i data-lucide="barcode" class="w-4 h-4 absolute left-3 top-2.5 text-brand-600"></i>
-                  <input type="text" id="pos-barcode-input" onkeydown="handleBarcodeQuickInput(event)" placeholder="Scan barcode or type SKU / Item Name and press Enter..." class="w-full pl-9 pr-20 py-2 text-xs sm:text-sm bg-white border-2 border-brand-500/40 focus:border-brand-600 rounded-xl focus:outline-none font-mono">
-                  <span class="absolute right-2.5 top-2 text-[10px] bg-brand-100 text-brand-700 font-bold px-2 py-0.5 rounded hidden sm:inline-block">Auto Cart</span>
+                  <input type="text" id="pos-barcode-input" onkeydown="handleBarcodeQuickInput(event)" placeholder="Scan standard or Scale Barcode (20XXXXXWWWWW)..." class="w-full pl-9 pr-20 py-2 text-xs sm:text-sm bg-white border-2 border-brand-500/40 focus:border-brand-600 rounded-xl focus:outline-none font-mono">
+                  <span class="absolute right-2.5 top-2 text-[10px] bg-brand-100 text-brand-700 font-bold px-2 py-0.5 rounded hidden sm:inline-block">Scale Ready</span>
                 </div>
                 <button onclick="openCameraScannerModal()" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold flex items-center gap-1">
                   <i data-lucide="camera" class="w-4 h-4"></i> <span class="hidden sm:inline">Scan</span>
@@ -375,7 +375,7 @@
             </div>
           </div>
 
-          <!-- Right: Billing Cart (5 Cols) -->
+          <!-- Right: Billing Cart & Loyalty (5 Cols) -->
           <div class="lg:col-span-5 flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden h-full">
             <div class="p-3.5 bg-slate-50 border-b border-slate-200 space-y-2.5">
               <div class="flex items-center justify-between">
@@ -395,9 +395,20 @@
                   <input type="text" id="cart-cust-name" placeholder="Walk-in Customer" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
                 </div>
                 <div>
-                  <label class="block text-slate-500 text-[11px] mb-0.5 font-medium">Mobile Number</label>
-                  <input type="text" id="cart-cust-phone" placeholder="017xxxxxxxx" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                  <label class="block text-slate-500 text-[11px] mb-0.5 font-medium">Mobile (For Loyalty Points)</label>
+                  <input type="text" id="cart-cust-phone" oninput="onCustomerPhoneInput()" placeholder="017xxxxxxxx" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono">
                 </div>
+              </div>
+
+              <!-- Customer Loyalty Points Bar -->
+              <div id="pos-loyalty-bar" class="hidden flex items-center justify-between gap-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                <div>
+                  <span class="font-bold text-amber-900">★ Available Points: <b id="pos-avail-points">0</b></span>
+                  <span id="pos-points-worth-label" class="block text-[10px] text-amber-700">Worth ৳0 discount</span>
+                </div>
+                <button type="button" id="pos-redeem-btn" onclick="toggleRedeemPoints()" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-[11px]">
+                  Redeem Points
+                </button>
               </div>
             </div>
 
@@ -409,6 +420,12 @@
               <div class="flex justify-between text-slate-600">
                 <span>Subtotal:</span>
                 <span id="pos-subtotal" class="font-bold text-slate-800 font-mono">৳ 0</span>
+              </div>
+
+              <!-- Redeemed Points Discount Line -->
+              <div id="pos-redeem-row" class="hidden flex justify-between text-amber-700 font-bold">
+                <span>Loyalty Points Redeemed (<span id="pos-redeemed-pts-used">0</span> pts):</span>
+                <span id="pos-redeemed-discount" class="font-mono">- ৳ 0</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -428,7 +445,10 @@
               </div>
 
               <div class="flex justify-between items-baseline pt-1.5 border-t border-slate-200">
-                <span class="text-sm font-bold text-slate-900">Grand Total:</span>
+                <div>
+                  <span class="text-sm font-bold text-slate-900">Grand Total:</span>
+                  <span id="pos-earn-points-preview" class="ml-2 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">+0 pts</span>
+                </div>
                 <span id="pos-grand-total" class="text-xl font-bold text-brand-600 font-mono">৳ 0</span>
               </div>
 
@@ -538,7 +558,7 @@
                 </div>
               </div>
               <div>
-                <label class="block text-slate-600 mb-0.5">Barcode / SKU:</label>
+                <label class="block text-slate-600 mb-0.5">Barcode / PLU:</label>
                 <input type="text" id="tag-field-sku" oninput="updateTagPreview()" class="w-full px-2.5 py-1.5 font-mono border border-slate-300 rounded-lg">
               </div>
             </div>
@@ -555,7 +575,7 @@
               <div class="flex items-center gap-2">
                 <input type="number" id="tag-print-copies" value="1" min="1" max="100" class="w-24 px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold text-center">
                 <button type="button" onclick="setCopiesToStock()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl">
-                  Match Stock (<span id="tag-curr-stock-num">0</span> pcs)
+                  Match Stock (<span id="tag-curr-stock-num">0</span>)
                 </button>
               </div>
             </div>
@@ -580,8 +600,8 @@
       <div id="view-inventory" class="hidden max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">SuperShop Stock, Pack Variants & Expiry Tracking</h2>
-            <p class="text-xs text-slate-500">Manage pack sizes (250g, 500g, 1kg, Box), stock quantities, and expiry dates.</p>
+            <h2 class="text-lg font-bold text-slate-900">SuperShop Stock, Scale PLU & Expiry Tracking</h2>
+            <p class="text-xs text-slate-500">For Weight Scale items, use a 5-digit PLU code (e.g. 10001) as Barcode.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openAddProductModal()" class="perm-inv-edit px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
@@ -600,13 +620,12 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input type="text" id="inv-search" oninput="renderInventory()" placeholder="Search product name, SKU, brand, or pack..." class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
+          <input type="text" id="inv-search" oninput="renderInventory()" placeholder="Search product name, PLU/SKU, brand..." class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
           <select id="inv-cat-select" onchange="renderInventory()" class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl"></select>
           <select id="inv-sort" onchange="renderInventory()" class="px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
             <option value="name_asc">Name (A to Z)</option>
             <option value="stock_asc">Lowest Stock First</option>
             <option value="stock_desc">Highest Stock First</option>
-            <option value="expiry_asc">Nearest Expiry First</option>
           </select>
         </div>
 
@@ -617,9 +636,9 @@
                 <tr>
                   <th class="py-3 px-4">Product & Brand</th>
                   <th class="py-3 px-3">Category</th>
-                  <th class="py-3 px-3">Pack Sizes, Barcodes & Expiry</th>
+                  <th class="py-3 px-3">Pack Sizes, Barcodes/PLU & Expiry</th>
                   <th class="py-3 px-3 text-right">Buy Price</th>
-                  <th class="py-3 px-3 text-right">MRP / Sell</th>
+                  <th class="py-3 px-3 text-right">MRP / Rate</th>
                   <th class="py-3 px-3 text-center">Total Stock</th>
                   <th class="py-3 px-4 text-center">Actions</th>
                 </tr>
@@ -641,7 +660,7 @@
             </div>
           </div>
           <div class="p-3 border-b border-slate-100 flex flex-wrap gap-2">
-            <input type="text" id="pl-q" oninput="renderProductListTable()" placeholder="Search name, code, brand, rack..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs min-w-[240px]">
+            <input type="text" id="pl-q" oninput="renderProductListTable()" placeholder="Search name, PLU/code, brand, rack..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs min-w-[240px]">
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -649,7 +668,7 @@
                 <tr>
                   <th class="p-3">SL</th>
                   <th class="p-3">Product Name</th>
-                  <th class="p-3">Code / SKU</th>
+                  <th class="p-3">Code / PLU</th>
                   <th class="p-3">Brand</th>
                   <th class="p-3">Category</th>
                   <th class="p-3 text-right">Buy</th>
@@ -756,9 +775,9 @@
                   <th class="py-3 px-4">Memo No</th>
                   <th class="py-3 px-3">Date & Time</th>
                   <th class="py-3 px-3">Customer</th>
-                  <th class="py-3 px-3">Items & Pack Sizes</th>
+                  <th class="py-3 px-3">Items & Weight / Pack</th>
                   <th class="py-3 px-3">Method</th>
-                  <th class="py-3 px-3 text-right">Discount</th>
+                  <th class="py-3 px-3 text-right">Points</th>
                   <th class="py-3 px-3 text-right">Total</th>
                   <th class="py-3 px-4 text-center">Actions</th>
                 </tr>
@@ -780,11 +799,14 @@
         </div>
       </div>
 
-      <!-- ==================== 7. CUSTOMERS LIST ==================== -->
+      <!-- ==================== 7. CUSTOMERS & LOYALTY LIST ==================== -->
       <div id="view-customers" class="hidden max-w-7xl mx-auto p-4 sm:p-6">
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-200 flex items-center justify-between">
-            <h2 class="text-lg font-bold text-slate-900">SuperShop Customers</h2>
+          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">SuperShop Customers & Loyalty Points</h2>
+              <p class="text-xs text-slate-500">Track customer purchase history, due balances, and redeemable reward points</p>
+            </div>
             <input type="text" id="cu-q" oninput="renderCustomersTable()" placeholder="Search name or phone..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs">
           </div>
           <div class="overflow-x-auto">
@@ -794,9 +816,9 @@
                   <th class="p-3">SL</th>
                   <th class="p-3">Customer Name</th>
                   <th class="p-3">Phone</th>
-                  <th class="p-3 text-center">Orders</th>
+                  <th class="p-3 text-center">Visits</th>
                   <th class="p-3 text-right">Total Purchase</th>
-                  <th class="p-3 text-right">Paid</th>
+                  <th class="p-3 text-center">Loyalty Points</th>
                   <th class="p-3 text-right">Due</th>
                   <th class="p-3">Last Visit</th>
                 </tr>
@@ -941,7 +963,7 @@
       <div class="flex items-center justify-between pb-3 border-b">
         <div>
           <h3 id="product-modal-title" class="text-base font-bold text-slate-900">Add SuperShop Product & Pack Variants</h3>
-          <p class="text-[11px] text-slate-500">Add weight/pack variants (e.g., 500g, 1kg, 1pc) with barcodes & expiry dates</p>
+          <p class="text-[11px] text-slate-500">For Weight Scale items, use a 5-digit PLU code as Barcode (e.g. 10001)</p>
         </div>
         <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -951,7 +973,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Product Name *</label>
-            <input type="text" id="form-prod-name" required placeholder="e.g. Rupchanda Soybean Oil" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+            <input type="text" id="form-prod-name" required placeholder="e.g. Loose Chinigura Rice" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Category *</label>
@@ -962,11 +984,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Brand</label>
-            <input type="text" id="pf-brand" placeholder="e.g. Pran / ACI" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+            <input type="text" id="pf-brand" placeholder="e.g. Pran / Loose" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Variant / Note</label>
-            <input type="text" id="form-prod-color" placeholder="e.g. Bottle / Pouch" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+            <input type="text" id="form-prod-color" placeholder="e.g. Per Kg / Pack" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Rack No.</label>
@@ -980,37 +1002,33 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Purchase Price (৳)</label>
-            <input type="number" id="form-prod-buy" required min="0" step="0.01" placeholder="155" class="w-full px-3 py-2 font-mono border border-slate-300 rounded-xl">
+            <label class="block font-semibold text-slate-700 mb-1">Purchase Price (৳ / Unit or Kg)</label>
+            <input type="number" id="form-prod-buy" required min="0" step="0.01" placeholder="115" class="w-full px-3 py-2 font-mono border border-slate-300 rounded-xl">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">MRP / Selling Price (৳) *</label>
-            <input type="number" id="form-prod-sell" required min="0" step="0.01" placeholder="175" class="w-full px-3 py-2 font-mono border border-slate-300 rounded-xl">
+            <label class="block font-semibold text-slate-700 mb-1">MRP / Selling Price (৳ / Unit or Kg) *</label>
+            <input type="number" id="form-prod-sell" required min="0" step="0.01" placeholder="135" class="w-full px-3 py-2 font-mono border border-slate-300 rounded-xl">
           </div>
         </div>
 
-        <!-- Pack Size / Unit Variants -->
         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">Pack Sizes / Units, Barcodes & Expiry Dates</span>
+            <span class="font-bold text-slate-900">Pack Sizes / Scale PLU Barcodes & Expiry</span>
             <button type="button" onclick="addVariantRow()" class="px-2.5 py-1 bg-brand-600 text-white rounded-lg font-bold">+ Add Pack</button>
           </div>
           <div class="flex items-center gap-1 text-[11px] overflow-x-auto pb-1">
             <span class="text-slate-500 font-semibold">Quick Unit:</span>
+            <button type="button" onclick="addQuickSize('1kg (Loose)')" class="px-2 py-0.5 bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded">+ 1kg (Scale PLU)</button>
             <button type="button" onclick="addQuickSize('1 pc')" class="px-2 py-0.5 bg-white border rounded">+ 1 pc</button>
             <button type="button" onclick="addQuickSize('250g')" class="px-2 py-0.5 bg-white border rounded">+ 250g</button>
             <button type="button" onclick="addQuickSize('500g')" class="px-2 py-0.5 bg-white border rounded">+ 500g</button>
             <button type="button" onclick="addQuickSize('1kg')" class="px-2 py-0.5 bg-white border rounded">+ 1kg</button>
-            <button type="button" onclick="addQuickSize('2kg')" class="px-2 py-0.5 bg-white border rounded">+ 2kg</button>
-            <button type="button" onclick="addQuickSize('5kg')" class="px-2 py-0.5 bg-white border rounded">+ 5kg</button>
-            <button type="button" onclick="addQuickSize('500ml')" class="px-2 py-0.5 bg-white border rounded">+ 500ml</button>
             <button type="button" onclick="addQuickSize('1L')" class="px-2 py-0.5 bg-white border rounded">+ 1L</button>
-            <button type="button" onclick="addQuickSize('5L')" class="px-2 py-0.5 bg-white border rounded">+ 5L</button>
           </div>
           <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-500 px-1">
             <div class="col-span-3">Pack / Unit</div>
             <div class="col-span-2">Stock</div>
-            <div class="col-span-4">Barcode / SKU</div>
+            <div class="col-span-4">Barcode / 5-digit PLU</div>
             <div class="col-span-2">Expiry Date</div>
             <div class="col-span-1"></div>
           </div>
@@ -1082,7 +1100,7 @@
         <h3 class="text-base font-bold">Barcode Price & Stock Checker</h3>
         <button onclick="closeSizeFinder()" class="px-3 py-1 border rounded-lg font-bold">Close</button>
       </div>
-      <input id="rdf-in" type="text" placeholder="Scan barcode or type product name..." class="w-full px-3 py-2.5 border-2 border-brand-600 rounded-xl font-mono text-sm">
+      <input id="rdf-in" type="text" placeholder="Scan standard/scale barcode or type name..." class="w-full px-3 py-2.5 border-2 border-brand-600 rounded-xl font-mono text-sm">
       <div id="rdf-res"></div>
     </div>
   </div>
@@ -1118,11 +1136,11 @@
     </div>
   </div>
 
-  <!-- 9. SHOP & PRINTER SETTINGS MODAL -->
+  <!-- 9. SHOP, SCALE & LOYALTY SETTINGS MODAL -->
   <div id="settings-modal" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl text-xs space-y-3">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl text-xs space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-2 border-b">
-        <h3 class="text-base font-bold">SuperShop & Printer Settings</h3>
+        <h3 class="text-base font-bold">SuperShop, Scale & Loyalty Settings</h3>
         <button onclick="closeSettingsModal()" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="flex items-center gap-3 p-2.5 bg-slate-50 rounded-xl border">
@@ -1152,6 +1170,32 @@
         <label class="block font-semibold mb-1">Phone Number:</label>
         <input type="text" id="set-shop-phone" class="w-full px-3 py-2 border rounded-xl">
       </div>
+
+      <!-- Loyalty & Scale Configuration -->
+      <div class="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-2">
+        <div class="font-bold text-amber-900">Customer Loyalty Points Rules</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Spend (৳) per 1 Point:</label>
+            <input type="number" id="set-loyalty-earn-rate" min="1" value="100" class="w-full px-2.5 py-1.5 bg-white border rounded-lg font-bold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">1 Point Value (৳ Discount):</label>
+            <input type="number" id="set-loyalty-redeem-val" min="0.1" step="0.1" value="1" class="w-full px-2.5 py-1.5 bg-white border rounded-lg font-bold">
+          </div>
+        </div>
+        <div class="text-[10px] text-amber-800">Example: Spend 100 Tk = 1 Point earned; 1 Point = 1 Tk discount on next purchase.</div>
+      </div>
+
+      <div class="p-3 bg-slate-50 border rounded-xl space-y-1.5">
+        <div class="font-bold text-slate-800">Weight Scale Barcode Prefix</div>
+        <div>
+          <label class="block text-[11px] text-slate-600 mb-0.5">2-Digit Scale Prefix (comma separated):</label>
+          <input type="text" id="set-scale-prefixes" value="20,21,22" class="w-full px-2.5 py-1.5 bg-white border rounded-lg font-mono font-bold">
+        </div>
+        <div class="text-[10px] text-slate-500">Format: <b>PP XXXXX WWWWW C</b> (PP=Prefix, XXXXX=5-digit Product PLU, WWWWW=Weight in grams, C=Checksum).</div>
+      </div>
+
       <div>
         <label class="block font-semibold mb-1">Default Receipt Printer Size:</label>
         <select id="set-default-printer" class="w-full px-3 py-2 border rounded-xl font-bold">
@@ -1160,10 +1204,6 @@
           <option value="a4">A4 Full Page Invoice</option>
           <option value="a5">A5 Half Page Invoice</option>
         </select>
-      </div>
-      <div>
-        <label class="block font-semibold mb-1">Website / Tag Footer:</label>
-        <input type="text" id="set-shop-website" class="w-full px-3 py-2 border rounded-xl">
       </div>
       <div>
         <label class="block font-semibold mb-1">Return & Exchange Policy:</label>
@@ -1203,7 +1243,6 @@
       measurementId: "G-HPCZ8ZC05D"
     };
 
-    // Separate SuperShop Collections so it never conflicts with Garments POS
     const COL_PRODUCTS = 'supershop_products';
     const COL_SALES    = 'supershop_sales';
     const COL_SETTINGS = 'supershop_settings';
@@ -1232,7 +1271,6 @@
       if (window.onAuthChanged) window.onAuthChanged(user);
       if (!user) return;
 
-      // Role & Permission Check
       try {
         const ownerRef = doc(db, COL_SETTINGS, 'owner');
         const ownerSnap = await getDoc(ownerRef);
@@ -1256,7 +1294,6 @@
         window.setUserRole('owner', {});
       }
 
-      // Realtime Sync
       unsubscribers.push(onSnapshot(collection(db, COL_PRODUCTS), { includeMetadataChanges: true }, (snap) => {
         setCloudBadge(!snap.metadata.fromCache, snap.metadata.fromCache ? 'Offline Mode' : 'Cloud Synced');
         if (!snap.empty) window.syncProductsFromCloud(snap.docs.map(d => d.data()));
@@ -1299,7 +1336,6 @@
     window.cloudSaveBiz = (b) => auth.currentUser && setDoc(doc(db, COL_BIZ, String(b.id)), clean(b)).catch(() => {});
     window.cloudDeleteBiz = (id) => auth.currentUser && deleteDoc(doc(db, COL_BIZ, String(id))).catch(() => {});
 
-    // Staff User Creation
     window.fbCreateStaffUser = async (name, email, pass, perms) => {
       const sec = getApps().find(a => a.name === 'sec') || initializeApp(firebaseConfig, 'sec');
       const secAuth = getAuth(sec);
@@ -1314,40 +1350,49 @@
 
   <!-- ==================== CORE SUPERSHOP APPLICATION ENGINE ==================== -->
   <script>
-    const STORAGE_KEY_PROD   = "supershop_products_v1";
-    const STORAGE_KEY_SALES  = "supershop_sales_v1";
-    const STORAGE_KEY_CONFIG = "supershop_settings_v1";
-    const STORAGE_KEY_TAGS   = "supershop_tags_v1";
-    const STORAGE_KEY_BIZ    = "supershop_biz_v1";
+    const STORAGE_KEY_PROD   = "supershop_products_v2";
+    const STORAGE_KEY_SALES  = "supershop_sales_v2";
+    const STORAGE_KEY_CONFIG = "supershop_settings_v2";
+    const STORAGE_KEY_TAGS   = "supershop_tags_v2";
+    const STORAGE_KEY_BIZ    = "supershop_biz_v2";
 
     const DEFAULT_CATEGORIES = [
-      "Grocery & Oil", "Dairy & Bakery", "Snacks & Drinks", "Cosmetics & Care",
-      "Fruits & Veg", "Frozen & Meat", "Household", "Baby Care", "Others"
+      "Grocery & Oil", "Loose Grains & Spices", "Dairy & Bakery", "Snacks & Drinks",
+      "Cosmetics & Care", "Fruits & Veg", "Frozen & Meat", "Household", "Baby Care", "Others"
     ];
 
     const DEFAULT_CONFIG = {
       name: "Real Dream SuperShop",
-      tagline: "Fresh Groceries & Daily Needs",
+      tagline: "Fresh Groceries, Scale & Loyalty POS",
       address: "Main Road, Gopalganj",
       phone: "+880 1712-345678",
       website: "www.realdreamsupershop.com",
       defaultPrinter: "80mm",
       defaultTax: 0,
+      loyaltySpendPerPoint: 100, // 100 Tk = 1 Point
+      loyaltyPointValue: 1,      // 1 Point = 1 Tk discount
+      scalePrefixes: "20,21,22", // Digital Weight Scale Prefixes
       categories: DEFAULT_CATEGORIES,
       policy: "Exchange within 3 days with cash memo in sealed condition. Perishable items are non-returnable."
     };
 
     const INITIAL_PRODUCTS = [
       {
-        id: "sp1", name: "Miniket Premium Rice", category: "Grocery & Oil", brand: "ACI Pure", color: "Sack / Pack",
-        buyPrice: 68, sellPrice: 76, rack: "A-1", shelf: "1",
+        id: "sp1", name: "Loose Miniket Rice (Scale PLU)", category: "Loose Grains & Spices", brand: "Loose", color: "Per Kg",
+        buyPrice: 66, sellPrice: 75, rack: "A-1", shelf: "Bin-1",
         variants: [
-          { size: "1kg", sku: "100001", stock: 45, expiry: "2027-06-30" },
-          { size: "5kg", sku: "100002", stock: 18, expiry: "2027-06-30" }
+          { size: "1kg (Loose)", sku: "10001", stock: 120, expiry: "2027-06-30" }
         ]
       },
       {
-        id: "sp2", name: "Rupchanda Soybean Oil", category: "Grocery & Oil", brand: "Rupchanda", color: "Bottle",
+        id: "sp2", name: "Loose Red Lentils / Mosur Dal (Scale PLU)", category: "Loose Grains & Spices", brand: "Loose", color: "Per Kg",
+        buyPrice: 120, sellPrice: 138, rack: "A-1", shelf: "Bin-2",
+        variants: [
+          { size: "1kg (Loose)", sku: "10002", stock: 85, expiry: "2027-05-15" }
+        ]
+      },
+      {
+        id: "sp3", name: "Rupchanda Soybean Oil", category: "Grocery & Oil", brand: "Rupchanda", color: "Bottle",
         buyPrice: 162, sellPrice: 175, rack: "A-2", shelf: "2",
         variants: [
           { size: "1L", sku: "100003", stock: 30, expiry: "2027-03-15" },
@@ -1355,18 +1400,11 @@
         ]
       },
       {
-        id: "sp3", name: "Aarong Pasteurized Liquid Milk", category: "Dairy & Bakery", brand: "Aarong", color: "UHT Pack",
+        id: "sp4", name: "Aarong Pasteurized Liquid Milk", category: "Dairy & Bakery", brand: "Aarong", color: "UHT Pack",
         buyPrice: 82, sellPrice: 95, rack: "B-1", shelf: "Chiller",
         variants: [
           { size: "500ml", sku: "100005", stock: 24, expiry: "2026-12-10" },
           { size: "1L", sku: "100006", stock: 16, expiry: "2026-12-10" }
-        ]
-      },
-      {
-        id: "sp4", name: "Dove Beauty Cream Bar Soap", category: "Cosmetics & Care", brand: "Unilever", color: "Original White",
-        buyPrice: 110, sellPrice: 135, rack: "C-3", shelf: "2",
-        variants: [
-          { size: "100g", sku: "100007", stock: 4, expiry: "2028-01-01" }
         ]
       }
     ];
@@ -1376,6 +1414,7 @@
     const toLocalYMD = (d) => { const dt = new Date(d); return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; };
     const num = (v) => Number(v) || 0;
     const fmt = (n) => Math.round(num(n)).toLocaleString('en-US');
+    const fmtQty = (q) => Number.isInteger(q) ? q : Number(q).toFixed(3).replace(/\.?0+$/, '');
 
     let shopConfig = { ...DEFAULT_CONFIG, ...safeParse(STORAGE_KEY_CONFIG, {}) };
     let tagConfig  = { widthMm: 50, heightMm: 30, currency: "Tk", companyName: shopConfig.name, website: shopConfig.website, ...safeParse(STORAGE_KEY_TAGS, {}) };
@@ -1392,6 +1431,7 @@
     let currentViewingSale = null;
     let activePrinterFormat = shopConfig.defaultPrinter || '80mm';
     let paidManuallyEdited = false;
+    let isRedeemingPoints = false;
     let currentUserEmail = '';
     let userRole = 'owner';
     let userPerms = {};
@@ -1503,6 +1543,7 @@
       renderCustomersTable();
       populateTagProductDropdown(true);
       updateDashboard();
+      onCustomerPhoneInput();
     }
 
     /* ---------------- EXPIRY & STOCK HELPERS ---------------- */
@@ -1519,47 +1560,82 @@
       return new Date(expiryStr) < new Date(toLocalYMD(new Date()));
     }
 
-    /* ---------------- NAVIGATION & SIDEBAR ---------------- */
-    document.getElementById('pb-menu').addEventListener('click', (e) => {
-      const gb = e.target.closest('.pb-gb');
-      if (gb) { gb.parentElement.classList.toggle('open'); return; }
-      const btn = e.target.closest('[data-t]');
-      if (!btn) return;
-      const t = btn.dataset.t;
-      document.querySelectorAll('#pb-menu .on').forEach(x => x.classList.remove('on'));
-      btn.classList.add('on');
-
-      if (t === 'findsize') return openSizeFinder();
-      if (t === 'returns') return openReturnModal();
-      if (t === 'due') return openDueModal();
-      if (t === 'addprod') return openAddProductModal();
-      if (t === 'bulkupload') return openBulkUpload();
-      if (t === 'users') return openUsersModal();
-      if (t === 'settings') return openSettingsModal();
-      if (t.startsWith('biz_')) return openBizSub(t.replace('biz_', ''));
-      switchTab(t);
-    });
-
-    function switchTab(tabId) {
-      ['home', 'pos', 'tags', 'inventory', 'plist', 'categories', 'reports', 'customers', 'biz', 'tax', 'dashboard'].forEach(id => {
-        document.getElementById('view-' + id)?.classList.add('hidden');
+    /* ---------------- CUSTOMER LOYALTY POINTS ENGINE ---------------- */
+    function getCustomerLoyaltyStats(phone) {
+      const cleanPhone = String(phone || '').trim();
+      if (!cleanPhone || cleanPhone === 'N/A' || cleanPhone.length < 5) {
+        return { found: false, name: '', earned: 0, redeemed: 0, balance: 0, totalSpent: 0, orders: 0 };
+      }
+      let earned = 0, redeemed = 0, totalSpent = 0, orders = 0, lastName = '';
+      sales.forEach(s => {
+        if (String(s.customerPhone).trim() === cleanPhone) {
+          orders++;
+          if (s.customerName && s.customerName !== 'Walk-in Customer') lastName = s.customerName;
+          totalSpent += Math.max(0, num(s.grandTotal) - num(s.returnedValue));
+          earned += num(s.pointsEarned);
+          redeemed += num(s.pointsRedeemed);
+        }
       });
-      document.getElementById('view-' + tabId)?.classList.remove('hidden');
-      document.querySelectorAll('#m-nav .mn').forEach(b => b.classList.toggle('on', b.dataset.tab === tabId));
-
-      if (tabId === 'pos') renderPosCatalog();
-      if (tabId === 'inventory') renderInventory();
-      if (tabId === 'plist') renderProductListTable();
-      if (tabId === 'categories') renderCategoriesPage();
-      if (tabId === 'reports') renderSalesReportView();
-      if (tabId === 'customers') renderCustomersTable();
-      if (tabId === 'tags') { populateTagProductDropdown(true); updateTagPreview(); }
-      if (tabId === 'tax') document.getElementById('tax-default').value = shopConfig.defaultTax || 0;
-      if (tabId === 'dashboard') updateDashboard();
-      lucide.createIcons();
+      return {
+        found: orders > 0,
+        name: lastName,
+        earned,
+        redeemed,
+        balance: Math.max(0, earned - redeemed),
+        totalSpent,
+        orders
+      };
     }
 
-    /* ---------------- BARCODE SCANNER ---------------- */
+    function onCustomerPhoneInput() {
+      const phone = document.getElementById('cart-cust-phone')?.value.trim() || '';
+      const bar = document.getElementById('pos-loyalty-bar');
+      if (!bar) return;
+
+      const stats = getCustomerLoyaltyStats(phone);
+      if (stats.found && stats.name && !document.getElementById('cart-cust-name').value.trim()) {
+        document.getElementById('cart-cust-name').value = stats.name;
+      }
+
+      if (stats.balance > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('pos-avail-points').innerText = stats.balance;
+        const pointVal = num(shopConfig.loyaltyPointValue) || 1;
+        document.getElementById('pos-points-worth-label').innerText = `Worth ৳${fmt(stats.balance * pointVal)} discount`;
+        const btn = document.getElementById('pos-redeem-btn');
+        btn.innerText = isRedeemingPoints ? 'Cancel Redeem' : 'Redeem Points';
+        btn.className = isRedeemingPoints
+          ? 'px-2.5 py-1 bg-slate-700 text-white rounded-lg font-bold text-[11px]'
+          : 'px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-[11px]';
+      } else {
+        bar.classList.add('hidden');
+        isRedeemingPoints = false;
+      }
+      updateCartTotals();
+    }
+
+    function toggleRedeemPoints() {
+      isRedeemingPoints = !isRedeemingPoints;
+      onCustomerPhoneInput();
+    }
+
+    /* ---------------- DIGITAL WEIGHT SCALE BARCODE PARSER (20XXXXXWWWWW) ---------------- */
+    function parseWeightScaleBarcode(code) {
+      const clean = String(code || '').trim();
+      if (!/^\d{12,13}$/.test(clean)) return null;
+      const prefix = clean.slice(0, 2);
+      const allowedPrefixes = String(shopConfig.scalePrefixes || '20,21,22').split(',').map(x => x.trim());
+      if (!allowedPrefixes.includes(prefix)) return null;
+
+      const pluCode = clean.slice(2, 7);
+      const weightGrams = parseInt(clean.slice(7, 12), 10);
+      const weightKg = weightGrams / 1000;
+
+      if (weightKg <= 0) return null;
+      return { prefix, pluCode, weightGrams, weightKg };
+    }
+
+    /* ---------------- BARCODE SCANNER HANDLER ---------------- */
     function playScanBeep(ok = true) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1576,6 +1652,45 @@
     function processScannedBarcode(code) {
       const q = String(code || '').trim();
       if (!q) return;
+
+      // 1) Digital Weight Scale Barcode (e.g. 2010001012504)
+      const scaleData = parseWeightScaleBarcode(q);
+      if (scaleData) {
+        let foundProd = null, foundVar = null;
+        for (const p of products) {
+          for (const v of p.variants) {
+            const sku = String(v.sku).trim();
+            if (sku === scaleData.pluCode || sku === (scaleData.prefix + scaleData.pluCode)) {
+              foundProd = p; foundVar = v; break;
+            }
+          }
+          if (foundProd) break;
+        }
+
+        if (finderScanMode) {
+          finderScanMode = false;
+          runSizeFinder(foundProd ? foundProd.name : scaleData.pluCode, scaleData.weightKg);
+          return;
+        }
+
+        if (foundProd && foundVar) {
+          if (num(foundVar.stock) < scaleData.weightKg) {
+            playScanBeep(false);
+            return showToast(`Insufficient stock: ${foundProd.name} has ${fmtQty(foundVar.stock)} kg left`, 'error');
+          }
+          playScanBeep(true);
+          addVariantToCart(foundProd.id, foundVar.size, scaleData.weightKg);
+          document.getElementById('pos-barcode-input').value = '';
+          renderPosCatalog();
+          showToast(`Scale Item: ${foundProd.name} — ${scaleData.weightKg.toFixed(3)} kg`, 'success');
+          return;
+        } else {
+          playScanBeep(false);
+          return showToast(`Scale PLU "${scaleData.pluCode}" not found! Set Barcode to "${scaleData.pluCode}" on the product.`, 'error');
+        }
+      }
+
+      // 2) Standard Product Barcode
       if (finderScanMode) {
         finderScanMode = false;
         runSizeFinder(q);
@@ -1600,7 +1715,7 @@
           if (!confirm(`WARNING: "${foundProd.name} (${foundVar.size})" expired on ${foundVar.expiry}! Still add to cart?`)) return;
         }
         playScanBeep(true);
-        addVariantToCart(foundProd.id, foundVar.size);
+        addVariantToCart(foundProd.id, foundVar.size, 1);
         document.getElementById('pos-barcode-input').value = '';
         renderPosCatalog();
       } else {
@@ -1662,17 +1777,17 @@
       grid.innerHTML = list.map(p => {
         const tot = getProductTotalStock(p);
         const out = tot <= 0;
-        const hasExp = p.variants.some(v => isExpiringSoon(v.expiry));
+        const isLoose = p.variants.some(v => String(v.size).toLowerCase().includes('loose'));
         const badges = p.variants.map(v => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${v.stock>0?'bg-slate-100 text-slate-800':'bg-rose-50 text-rose-400 line-through'}">${esc(v.size)}</span>`).join(' ');
         return `
           <div onclick="${out ? '' : `promptPosProduct('${esc(p.id)}')`}" class="bg-white border ${out?'opacity-50 cursor-not-allowed':'cursor-pointer hover:border-brand-600'} rounded-xl p-2.5 flex flex-col justify-between transition">
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded truncate">${esc(p.category)}</span>
-              ${hasExp ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Exp Soon</span>' : ''}
+              ${isLoose ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Scale</span>' : ''}
             </div>
             <div>
               <h4 class="font-bold text-slate-900 text-xs line-clamp-2">${esc(p.name)}</h4>
-              <p class="text-[10px] text-slate-400">${esc(p.brand || '')} • ${tot} in stock</p>
+              <p class="text-[10px] text-slate-400">${esc(p.brand || '')} • ${fmtQty(tot)} left</p>
               <div class="flex flex-wrap gap-1 mt-1.5">${badges}</div>
             </div>
             <div class="flex items-center justify-between pt-2 mt-2 border-t border-slate-100">
@@ -1686,36 +1801,48 @@
     function promptPosProduct(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      if (p.variants.length === 1) return addVariantToCart(p.id, p.variants[0].size);
+      if (p.variants.length === 1) {
+        const v = p.variants[0];
+        if (String(v.size).toLowerCase().includes('loose')) {
+          const w = parseFloat(prompt(`Enter weight in Kg for "${p.name}" (e.g. 0.5, 1.25):`, "1"));
+          if (!isNaN(w) && w > 0) addVariantToCart(p.id, v.size, w);
+          return;
+        }
+        return addVariantToCart(p.id, v.size, 1);
+      }
 
       document.getElementById('pos-size-modal-name').innerText = p.name;
       document.getElementById('pos-size-modal-sub').innerText = `${p.brand || p.category} • MRP ৳${p.sellPrice}`;
       document.getElementById('pos-size-options').innerHTML = p.variants.map(v => `
-        <button type="button" ${v.stock>0 ? `onclick="addVariantToCart('${esc(p.id)}','${esc(v.size)}'); closePosSizeModal();"` : 'disabled'}
+        <button type="button" ${v.stock>0 ? `onclick="addVariantToCart('${esc(p.id)}','${esc(v.size)}', 1); closePosSizeModal();"` : 'disabled'}
           class="p-2.5 rounded-xl border text-left ${v.stock>0?'hover:border-brand-600 hover:bg-brand-50':'opacity-50 bg-slate-100'}">
           <div class="flex justify-between font-bold">
             <span>Pack: ${esc(v.size)}</span>
-            <span class="${v.stock>0?'text-emerald-700':'text-rose-600'}">${v.stock} pcs</span>
+            <span class="${v.stock>0?'text-emerald-700':'text-rose-600'}">${fmtQty(v.stock)}</span>
           </div>
-          <div class="text-[10px] text-slate-400 font-mono mt-0.5">SKU: ${esc(v.sku)} ${v.expiry ? '• Exp: ' + v.expiry : ''}</div>
+          <div class="text-[10px] text-slate-400 font-mono mt-0.5">SKU: ${esc(v.sku)}</div>
         </button>`).join('');
       const m = document.getElementById('pos-size-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closePosSizeModal() { document.getElementById('pos-size-modal').classList.add('hidden'); }
 
-    function addVariantToCart(prodId, size) {
+    function addVariantToCart(prodId, size, qtyToAdd = 1) {
       const p = products.find(x => x.id === prodId);
       const v = p?.variants.find(x => String(x.size) === String(size));
       if (!v) return;
       const cid = `${p.id}_${size}`;
       const ex = cart.find(i => i.cartItemId === cid);
-      if ((ex ? ex.qty : 0) + 1 > num(v.stock)) return showToast(`Only ${v.stock} pcs available for ${size}!`, 'warning');
+      const nextQty = Number(((ex ? ex.qty : 0) + qtyToAdd).toFixed(3));
+      if (nextQty > num(v.stock)) return showToast(`Only ${fmtQty(v.stock)} available for ${size}!`, 'warning');
 
-      if (ex) ex.qty++;
-      else cart.push({ cartItemId: cid, productId: p.id, name: p.name, category: p.category, size, sku: v.sku, price: num(p.sellPrice), buyPrice: num(p.buyPrice), qty: 1 });
+      if (ex) ex.qty = nextQty;
+      else cart.push({
+        cartItemId: cid, productId: p.id, name: p.name, category: p.category,
+        size, sku: v.sku, price: num(p.sellPrice), buyPrice: num(p.buyPrice), qty: Number(qtyToAdd.toFixed(3))
+      });
       renderCart();
-      showToast(`Added ${p.name} (${size})`, 'success');
+      if (qtyToAdd === 1) showToast(`Added ${p.name} (${size})`, 'success');
     }
 
     function updateCartQty(cid, delta) {
@@ -1723,20 +1850,36 @@
       if (!item) return;
       const p = products.find(x => x.id === item.productId);
       const v = p?.variants.find(x => String(x.size) === String(item.size));
-      const next = item.qty + delta;
+      const next = Number((item.qty + delta).toFixed(3));
       if (next <= 0) cart = cart.filter(i => i.cartItemId !== cid);
-      else if (v && next > num(v.stock)) return showToast(`Max stock is ${v.stock} pcs`, 'warning');
+      else if (v && next > num(v.stock)) return showToast(`Max stock is ${fmtQty(v.stock)}`, 'warning');
       else item.qty = next;
       renderCart();
     }
 
-    function clearCart() { cart = []; paidManuallyEdited = false; renderCart(); }
+    function setCartCustomQty(cid, val) {
+      const item = cart.find(i => i.cartItemId === cid);
+      if (!item) return;
+      const p = products.find(x => x.id === item.productId);
+      const v = p?.variants.find(x => String(x.size) === String(item.size));
+      const q = parseFloat(val);
+      if (isNaN(q) || q <= 0) return;
+      if (v && q > num(v.stock)) {
+        showToast(`Max stock is ${fmtQty(v.stock)}`, 'warning');
+        renderCart();
+        return;
+      }
+      item.qty = Number(q.toFixed(3));
+      renderCart();
+    }
+
+    function clearCart() { cart = []; paidManuallyEdited = false; isRedeemingPoints = false; renderCart(); onCustomerPhoneInput(); }
 
     function renderCart() {
       const box = document.getElementById('cart-items-container');
-      document.getElementById('cart-item-count').innerText = `${cart.reduce((s, i) => s + i.qty, 0)} items`;
+      document.getElementById('cart-item-count').innerText = `${cart.length} items`;
       if (!cart.length) {
-        box.innerHTML = `<div class="text-center py-14 text-slate-400 text-xs">Cart is empty. Scan barcode or tap an item.</div>`;
+        box.innerHTML = `<div class="text-center py-14 text-slate-400 text-xs">Cart is empty. Scan standard or scale barcode.</div>`;
         updateCartTotals(); return;
       }
       box.innerHTML = cart.map(i => `
@@ -1747,7 +1890,7 @@
           </div>
           <div class="flex items-center gap-1 mr-2">
             <button onclick="updateCartQty('${esc(i.cartItemId)}', -1)" class="w-6 h-6 rounded bg-slate-100 font-bold">-</button>
-            <span class="w-6 text-center font-bold">${i.qty}</span>
+            <input type="number" step="0.001" value="${fmtQty(i.qty)}" onchange="setCartCustomQty('${esc(i.cartItemId)}', this.value)" class="w-12 text-center font-mono font-bold border border-slate-200 rounded py-0.5 text-xs">
             <button onclick="updateCartQty('${esc(i.cartItemId)}', 1)" class="w-6 h-6 rounded bg-slate-100 font-bold">+</button>
           </div>
           <div class="w-16 text-right font-bold">৳${fmt(i.price * i.qty)}</div>
@@ -1759,12 +1902,38 @@
     function updateCartTotals() {
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById('pos-subtotal').innerText = `৳ ${fmt(sub)}`;
+
+      // Loyalty Redemption Calculation
+      const phone = document.getElementById('cart-cust-phone')?.value.trim() || '';
+      const stats = getCustomerLoyaltyStats(phone);
+      const ptVal = num(shopConfig.loyaltyPointValue) || 1;
+      let pointsUsed = 0, pointsDiscount = 0;
+
+      if (isRedeemingPoints && stats.balance > 0 && sub > 0) {
+        const maxPtsNeeded = Math.ceil(sub / ptVal);
+        pointsUsed = Math.min(stats.balance, maxPtsNeeded);
+        pointsDiscount = Math.min(sub, pointsUsed * ptVal);
+        document.getElementById('pos-redeem-row').classList.remove('hidden');
+        document.getElementById('pos-redeemed-pts-used').innerText = pointsUsed;
+        document.getElementById('pos-redeemed-discount').innerText = `- ৳ ${fmt(pointsDiscount)}`;
+      } else {
+        document.getElementById('pos-redeem-row').classList.add('hidden');
+      }
+
+      const afterLoyalty = Math.max(0, sub - pointsDiscount);
       const dIn = Math.max(0, num(document.getElementById('pos-discount').value));
       const dMode = document.getElementById('pos-discount-mode').value;
-      const disc = Math.min(sub, dMode === 'percent' ? (sub * dIn) / 100 : dIn);
+      const manualDisc = Math.min(afterLoyalty, dMode === 'percent' ? (afterLoyalty * dIn) / 100 : dIn);
+      const totalDiscount = pointsDiscount + manualDisc;
+
       const taxPct = Math.max(0, num(document.getElementById('pos-tax').value));
-      const tax = ((sub - disc) * taxPct) / 100;
-      const grand = Math.round(sub - disc + tax);
+      const tax = ((sub - totalDiscount) * taxPct) / 100;
+      const grand = Math.round(sub - totalDiscount + tax);
+
+      // Loyalty Points Earned on this purchase
+      const spendPerPt = Math.max(1, num(shopConfig.loyaltySpendPerPoint) || 100);
+      const pointsEarned = (phone && phone.length >= 5 && grand > 0) ? Math.floor(grand / spendPerPt) : 0;
+      document.getElementById('pos-earn-points-preview').innerText = phone.length >= 5 ? `+${pointsEarned} pts` : 'Enter mobile for pts';
 
       const gEl = document.getElementById('pos-grand-total');
       gEl.innerText = `৳ ${fmt(grand)}`;
@@ -1779,7 +1948,7 @@
         if (!cart.length) paidManuallyEdited = false;
       }
       calculateChange();
-      return { sub, disc, tax, grand };
+      return { sub, disc: totalDiscount, manualDisc, pointsDiscount, pointsUsed, pointsEarned, tax, grand };
     }
 
     function onPaidInput() { paidManuallyEdited = true; calculateChange(); }
@@ -1806,9 +1975,12 @@
       cart.forEach(item => {
         const p = products.find(x => x.id === item.productId);
         const v = p?.variants.find(x => String(x.size) === String(item.size));
-        if (v) v.stock = Math.max(0, num(v.stock) - item.qty);
+        if (v) v.stock = Math.max(0, Number((num(v.stock) - item.qty).toFixed(3)));
         if (p) window.cloudSaveProduct(p);
       });
+
+      const prevStats = getCustomerLoyaltyStats(phone);
+      const newPointsBalance = Math.max(0, prevStats.balance - totals.pointsUsed + totals.pointsEarned);
 
       const sale = {
         id: memoId,
@@ -1819,6 +1991,10 @@
         items: cart.map(i => ({ ...i })),
         subtotal: totals.sub,
         discount: totals.disc,
+        pointsUsedDiscount: totals.pointsDiscount,
+        pointsRedeemed: totals.pointsUsed,
+        pointsEarned: totals.pointsEarned,
+        pointsBalanceAfter: newPointsBalance,
         tax: totals.tax,
         grandTotal: totals.grand,
         paidAmount: paid,
@@ -1831,11 +2007,12 @@
       saveSales();
       window.cloudSaveSale(sale);
 
-      cart = []; paidManuallyEdited = false;
+      cart = []; paidManuallyEdited = false; isRedeemingPoints = false;
       document.getElementById('cart-cust-name').value = '';
       document.getElementById('cart-cust-phone').value = '';
       document.getElementById('pos-discount').value = '0';
       document.getElementById('pos-tax').value = shopConfig.defaultTax || 0;
+      onCustomerPhoneInput();
       renderCart();
 
       currentViewingSale = sale;
@@ -1870,6 +2047,8 @@
       const due = Math.max(0, num(s.grandTotal) - num(s.returnedValue) - Math.min(num(s.paidAmount), num(s.grandTotal)));
       const logo = shopConfig.logo ? `<img class="logo" src="${shopConfig.logo}" alt="logo">` : '';
 
+      const hasLoyalty = (s.customerPhone && s.customerPhone !== 'N/A') && (num(s.pointsEarned) > 0 || num(s.pointsRedeemed) > 0);
+
       area.innerHTML = `
         <div class="rdm ${is58?'w58':''} ${big?'big':''}">
           <div class="${big?'':'c'}">${logo}
@@ -1882,22 +2061,30 @@
           <div class="r"><span>Memo No:</span><b>${esc(s.id)}</b></div>
           <div class="r"><span>Date:</span><span>${new Date(s.date).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</span></div>
           <div class="r"><span>Customer:</span><b>${esc(s.customerName)}</b></div>
+          ${s.customerPhone !== 'N/A' ? `<div class="r"><span>Mobile:</span><span>${esc(s.customerPhone)}</span></div>` : ''}
           <div class="r"><span>Payment:</span><b>${esc(s.paymentMethod)}</b></div>
           <div class="sep"></div>
           <table>
             <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Total</th></tr></thead>
             <tbody>
-              ${s.items.map(i => `<tr><td><b>${esc(i.name)}</b> <span class="sm">[${esc(i.size)}]</span></td><td class="n">${i.qty}</td><td class="n">${fmt(i.price)}</td><td class="n"><b>${fmt(i.price*i.qty)}</b></td></tr>`).join('')}
+              ${s.items.map(i => `<tr><td><b>${esc(i.name)}</b> <span class="sm">[${esc(i.size)}]</span></td><td class="n">${fmtQty(i.qty)}</td><td class="n">${fmt(i.price)}</td><td class="n"><b>${fmt(i.price*i.qty)}</b></td></tr>`).join('')}
             </tbody>
           </table>
           <div class="sep"></div>
           <div class="r"><span>Subtotal:</span><span>Tk ${fmt(s.subtotal)}</span></div>
-          ${s.discount > 0 ? `<div class="r"><span>Discount:</span><span>- Tk ${fmt(s.discount)}</span></div>` : ''}
+          ${num(s.pointsUsedDiscount) > 0 ? `<div class="r"><span>Points Redeemed (${s.pointsRedeemed} pts):</span><span>- Tk ${fmt(s.pointsUsedDiscount)}</span></div>` : ''}
+          ${(num(s.discount) - num(s.pointsUsedDiscount)) > 0 ? `<div class="r"><span>Discount:</span><span>- Tk ${fmt(num(s.discount) - num(s.pointsUsedDiscount))}</span></div>` : ''}
           ${s.tax > 0 ? `<div class="r"><span>VAT/Tax:</span><span>+ Tk ${fmt(s.tax)}</span></div>` : ''}
           <div class="r t"><span>Grand Total:</span><span>Tk ${fmt(s.grandTotal)}</span></div>
           <div class="r"><span>Paid:</span><span>Tk ${fmt(s.paidAmount)}</span></div>
           ${s.changeAmount > 0 ? `<div class="r"><span>Change:</span><span>Tk ${fmt(s.changeAmount)}</span></div>` : ''}
           ${due > 0 ? `<div class="r"><span>Due:</span><b>Tk ${fmt(due)}</b></div>` : ''}
+          ${hasLoyalty ? `
+            <div class="sep"></div>
+            <div class="sm" style="font-weight:800">LOYALTY REWARDS</div>
+            ${num(s.pointsEarned) > 0 ? `<div class="r sm"><span>Points Earned:</span><span>+${s.pointsEarned} pts</span></div>` : ''}
+            <div class="r sm"><span>Total Points Balance:</span><b>${s.pointsBalanceAfter ?? 0} pts</b></div>
+          ` : ''}
           <div class="c">
             <svg id="memo-barcode-svg" class="mx-auto mt-2"></svg>
             <div class="sm mt-1">${esc(shopConfig.policy || '')}</div>
@@ -1933,6 +2120,13 @@
       return String(max + 1);
     }
 
+    function generatePluCode() {
+      let max = 10000;
+      products.forEach(p => p.variants.forEach(v => { if (/^\d{5}$/.test(String(v.sku))) max = Math.max(max, Number(v.sku)); }));
+      document.querySelectorAll('.variant-sku-input').forEach(i => { if (/^\d{5}$/.test(i.value)) max = Math.max(max, Number(i.value)); });
+      return String(max + 1);
+    }
+
     function openAddProductModal() {
       document.getElementById('product-modal-title').innerText = 'Add SuperShop Product';
       document.getElementById('product-form').reset();
@@ -1944,7 +2138,10 @@
       m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function addQuickSize(sz) { addVariantRow(sz, 10); }
+    function addQuickSize(sz) {
+      const isLoose = sz.toLowerCase().includes('loose');
+      addVariantRow(sz, 10, isLoose ? generatePluCode() : generateUniqueSku());
+    }
 
     function addVariantRow(size = '', stock = 0, sku = '', expiry = '') {
       const c = document.getElementById('variants-container');
@@ -1952,7 +2149,7 @@
       div.className = 'variant-row grid grid-cols-12 gap-1.5 items-center bg-white p-1.5 rounded-lg border';
       div.innerHTML = `
         <input type="text" placeholder="1kg/1pc" value="${esc(size)}" required class="variant-size-input col-span-3 px-2 py-1 border rounded font-bold">
-        <input type="number" min="0" value="${num(stock)}" required oninput="updateFormTotalStockDisplay()" class="variant-stock-input col-span-2 px-2 py-1 border rounded font-mono font-bold">
+        <input type="number" min="0" step="0.001" value="${num(stock)}" required oninput="updateFormTotalStockDisplay()" class="variant-stock-input col-span-2 px-2 py-1 border rounded font-mono font-bold">
         <input type="text" value="${esc(sku || generateUniqueSku())}" required class="variant-sku-input col-span-4 px-2 py-1 border rounded font-mono">
         <input type="date" value="${esc(expiry)}" class="variant-exp-input col-span-2 px-1 py-1 border rounded text-[10px]">
         <button type="button" onclick="this.closest('.variant-row').remove(); updateFormTotalStockDisplay();" class="col-span-1 text-rose-500 font-bold text-center">✕</button>`;
@@ -1963,7 +2160,7 @@
     function updateFormTotalStockDisplay() {
       let s = 0;
       document.querySelectorAll('.variant-stock-input').forEach(i => s += num(i.value));
-      document.getElementById('form-total-stock-display').innerText = `${s} pcs`;
+      document.getElementById('form-total-stock-display').innerText = `${fmtQty(s)} units`;
     }
 
     function editProduct(id) {
@@ -2076,7 +2273,7 @@
         const tot = getProductTotalStock(p);
         const vars = p.variants.map(v => {
           const expTag = v.expiry ? (isExpired(v.expiry) ? `<span class="text-rose-600 font-bold ml-1">[EXPIRED: ${v.expiry}]</span>` : isExpiringSoon(v.expiry) ? `<span class="text-amber-600 font-bold ml-1">[Exp: ${v.expiry}]</span>` : `<span class="text-slate-400 ml-1">(${v.expiry})</span>`) : '';
-          return `<div class="inline-flex items-center bg-slate-50 border px-2 py-1 rounded-lg text-xs"><b>${esc(v.size)}:</b>&nbsp;${v.stock} pcs <span class="text-[10px] text-slate-400 ml-1">(${esc(v.sku)})</span>${expTag}</div>`;
+          return `<div class="inline-flex items-center bg-slate-50 border px-2 py-1 rounded-lg text-xs"><b>${esc(v.size)}:</b>&nbsp;${fmtQty(v.stock)} <span class="text-[10px] text-slate-400 ml-1">(${esc(v.sku)})</span>${expTag}</div>`;
         }).join(' ');
         return `
           <tr>
@@ -2085,7 +2282,7 @@
             <td class="py-3 px-3"><div class="flex flex-wrap gap-1">${vars}</div></td>
             <td class="py-3 px-3 text-right font-mono">৳${p.buyPrice}</td>
             <td class="py-3 px-3 text-right font-mono font-bold">৳${p.sellPrice}</td>
-            <td class="py-3 px-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${tot<5?'bg-rose-100 text-rose-700':'bg-emerald-50 text-emerald-700'}">${tot} pcs</span></td>
+            <td class="py-3 px-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${tot<5?'bg-rose-100 text-rose-700':'bg-emerald-50 text-emerald-700'}">${fmtQty(tot)}</span></td>
             <td class="py-3 px-4 text-center whitespace-nowrap">
               <button onclick="goToTagGeneratorForProduct('${esc(p.id)}')" class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg text-xs font-bold">Tag</button>
               <button onclick="editProduct('${esc(p.id)}')" class="perm-inv-edit px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold">Edit</button>
@@ -2109,7 +2306,7 @@
           <td class="p-3">${esc(p.category)}</td>
           <td class="p-3 text-right">৳${p.buyPrice}</td>
           <td class="p-3 text-right font-bold">৳${p.sellPrice}</td>
-          <td class="p-3 text-center font-bold">${getProductTotalStock(p)}</td>
+          <td class="p-3 text-center font-bold">${fmtQty(getProductTotalStock(p))}</td>
           <td class="p-3">${esc(p.rack || '-')} / ${esc(p.shelf || '-')}</td>
           <td class="p-3 text-center">
             <button onclick="editProduct('${esc(p.id)}')" class="perm-inv-edit px-2 py-1 bg-blue-50 text-blue-700 rounded font-bold">Edit</button>
@@ -2180,7 +2377,7 @@
     function onTagProductSelectChange() {
       const p = products.find(x => x.id === document.getElementById('tag-product-select').value) || products[0];
       if (!p) return;
-      document.getElementById('tag-variant-select').innerHTML = p.variants.map(v => `<option value="${esc(v.size)}">${esc(v.size)} (${v.stock} pcs) - ${esc(v.sku)}</option>`).join('');
+      document.getElementById('tag-variant-select').innerHTML = p.variants.map(v => `<option value="${esc(v.size)}">${esc(v.size)} (${fmtQty(v.stock)}) - ${esc(v.sku)}</option>`).join('');
       onTagVariantSelectChange();
     }
 
@@ -2192,7 +2389,7 @@
       document.getElementById('tag-field-price').value = p.sellPrice;
       document.getElementById('tag-field-sku').value = v.sku;
       document.getElementById('tag-field-web').value = v.expiry ? `EXP: ${v.expiry}` : (tagConfig.website || shopConfig.website);
-      document.getElementById('tag-curr-stock-num').innerText = v.stock;
+      document.getElementById('tag-curr-stock-num').innerText = fmtQty(v.stock);
       updateTagPreview();
     }
 
@@ -2238,7 +2435,7 @@
     }
 
     function setCopiesToStock() {
-      document.getElementById('tag-print-copies').value = Math.max(1, num(document.getElementById('tag-curr-stock-num').innerText));
+      document.getElementById('tag-print-copies').value = Math.max(1, Math.floor(num(document.getElementById('tag-curr-stock-num').innerText)));
     }
 
     function saveTagSettingsAsDefault() {
@@ -2296,7 +2493,8 @@
       mount.innerHTML = '';
 
       p.variants.forEach(v => {
-        for (let i = 0; i < num(v.stock); i++) {
+        const cnt = Math.floor(num(v.stock));
+        for (let i = 0; i < cnt; i++) {
           const sheet = document.createElement('div');
           sheet.className = 'rdt-sheet';
           sheet.appendChild(buildTagElement(
@@ -2391,7 +2589,7 @@
       document.getElementById('custom-two-col-tbody').innerHTML = `
         <tr><td class="py-2.5 px-5 font-bold">Period</td><td class="py-2.5 px-5 font-semibold">${label}</td></tr>
         <tr><td class="py-2.5 px-5 font-bold">Gross Sales</td><td class="py-2.5 px-5 font-mono font-bold">Tk ${fmt(gross)}</td></tr>
-        <tr><td class="py-2.5 px-5 font-bold">Discounts</td><td class="py-2.5 px-5 font-mono text-rose-600 font-bold">Tk ${fmt(disc)}</td></tr>
+        <tr><td class="py-2.5 px-5 font-bold">Total Discounts (incl. Loyalty)</td><td class="py-2.5 px-5 font-mono text-rose-600 font-bold">Tk ${fmt(disc)}</td></tr>
         <tr class="bg-emerald-50"><td class="py-2.5 px-5 font-extrabold text-emerald-900">Net Sales</td><td class="py-2.5 px-5 font-mono font-extrabold text-emerald-700 text-base">Tk ${fmt(net)}</td></tr>
         <tr><td class="py-2.5 px-5 font-bold">Estimated Net Profit</td><td class="py-2.5 px-5 font-mono font-bold text-amber-700">Tk ${fmt(profit)}</td></tr>
         <tr><td class="py-2.5 px-5 font-bold">Cash Collected</td><td class="py-2.5 px-5 font-mono font-bold">Tk ${fmt(cash)}</td></tr>
@@ -2405,9 +2603,9 @@
           <td class="py-2.5 px-4 font-mono font-bold">${esc(s.id)} ${s.returns?.length ? '<span class="block text-[10px] text-rose-600">Returned</span>' : ''}</td>
           <td class="py-2.5 px-3">${new Date(s.date).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}</td>
           <td class="py-2.5 px-3"><b>${esc(s.customerName)}</b><span class="block text-[10px] text-slate-400">${esc(s.customerPhone)}</span></td>
-          <td class="py-2.5 px-3">${s.items.map(i => `${esc(i.name)} [${esc(i.size)}] ×${i.qty}`).join(', ')}</td>
+          <td class="py-2.5 px-3">${s.items.map(i => `${esc(i.name)} [${esc(i.size)}] ×${fmtQty(i.qty)}`).join(', ')}</td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 bg-slate-100 rounded-full font-semibold">${esc(s.paymentMethod)}</span></td>
-          <td class="py-2.5 px-3 text-right text-rose-600">${s.discount > 0 ? '৳'+fmt(s.discount) : '-'}</td>
+          <td class="py-2.5 px-3 text-right text-amber-700 font-bold">${num(s.pointsEarned)>0?'+'+s.pointsEarned:''} ${num(s.pointsRedeemed)>0?'(-'+s.pointsRedeemed+')':''}</td>
           <td class="py-2.5 px-3 text-right font-bold text-brand-600">৳ ${fmt(s.grandTotal - num(s.returnedValue))}</td>
           <td class="py-2.5 px-4 text-center whitespace-nowrap">
             <button onclick="viewPastReceipt('${esc(s.id)}')" class="px-2 py-1 bg-slate-100 rounded font-bold">Memo</button>
@@ -2452,8 +2650,8 @@
 
     function exportSalesCSV() {
       const { list } = getFilteredSales();
-      let csv = 'Memo,Date,Customer,Phone,Method,Total\n';
-      list.forEach(s => csv += `"${s.id}","${s.date}","${s.customerName}","${s.customerPhone}","${s.paymentMethod}",${s.grandTotal}\n`);
+      let csv = 'Memo,Date,Customer,Phone,Method,PointsEarned,PointsRedeemed,Total\n';
+      list.forEach(s => csv += `"${s.id}","${s.date}","${s.customerName}","${s.customerPhone}","${s.paymentMethod}",${num(s.pointsEarned)},${num(s.pointsRedeemed)},${s.grandTotal}\n`);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
       a.download = `supershop_sales_${toLocalYMD(new Date())}.csv`;
@@ -2513,8 +2711,8 @@
           <div class="mt-3 space-y-2">
             ${s.items.map((i, idx) => `
               <div class="flex items-center justify-between p-2 border rounded-lg">
-                <div><b>${esc(i.name)} [${esc(i.size)}]</b><div class="text-slate-400">Sold: ${i.qty} pcs @ ৳${i.price}</div></div>
-                <div>Return Qty: <input type="number" min="0" max="${i.qty}" value="0" data-idx="${idx}" class="ret-inp w-16 px-2 py-1 border rounded font-bold text-center"></div>
+                <div><b>${esc(i.name)} [${esc(i.size)}]</b><div class="text-slate-400">Sold: ${fmtQty(i.qty)} @ ৳${i.price}</div></div>
+                <div>Return Qty: <input type="number" step="0.001" min="0" max="${i.qty}" value="0" data-idx="${idx}" class="ret-inp w-16 px-2 py-1 border rounded font-bold text-center"></div>
               </div>`).join('')}
           </div>
           <div class="mt-3 flex items-center justify-between">
@@ -2539,7 +2737,7 @@
           if (restock) {
             const p = products.find(x => x.id === item.productId);
             const v = p?.variants.find(x => String(x.size) === String(item.size));
-            if (v) v.stock = num(v.stock) + q;
+            if (v) v.stock = Number((num(v.stock) + q).toFixed(3));
             if (p) window.cloudSaveProduct(p);
           }
         }
@@ -2569,22 +2767,28 @@
     document.getElementById('rdf-in').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); runSizeFinder(e.target.value.trim()); e.target.value = ''; }
     });
-    function runSizeFinder(q) {
+    function runSizeFinder(q, scaleWeightKg = null) {
       if (!q) return;
-      const p = products.find(x => x.name.toLowerCase().includes(q.toLowerCase()) || x.variants.some(v => String(v.sku) === q));
+      const scaleData = parseWeightScaleBarcode(q);
+      const searchPlu = scaleData ? scaleData.pluCode : q;
+      const wKg = scaleData ? scaleData.weightKg : scaleWeightKg;
+
+      const p = products.find(x => x.name.toLowerCase().includes(searchPlu.toLowerCase()) || x.variants.some(v => String(v.sku) === searchPlu));
       const res = document.getElementById('rdf-res');
       if (!p) { res.innerHTML = `<div class="p-3 bg-rose-50 text-rose-700 rounded-xl font-bold">No product found for "${esc(q)}"</div>`; return; }
+
       res.innerHTML = `
         <div class="p-3 bg-slate-50 border rounded-xl space-y-2">
           <div class="text-base font-bold">${esc(p.name)}</div>
-          <div class="text-slate-500">${esc(p.brand || '')} • ${esc(p.category)} • MRP: <b class="text-brand-600 text-sm">৳${p.sellPrice}</b></div>
+          <div class="text-slate-500">${esc(p.brand || '')} • ${esc(p.category)} • Rate: <b class="text-brand-600 text-sm">৳${p.sellPrice}</b></div>
+          ${wKg ? `<div class="p-2 bg-amber-100 text-amber-950 rounded-lg font-bold">Scale Weight: ${wKg.toFixed(3)} kg • Total Price: ৳${fmt(wKg * num(p.sellPrice))}</div>` : ''}
           <div class="grid grid-cols-2 gap-2 pt-1">
-            ${p.variants.map(v => `<div class="p-2 bg-white border rounded-lg"><b>${esc(v.size)}</b>: ${v.stock} pcs <span class="block text-[10px] text-slate-400">SKU: ${esc(v.sku)} ${v.expiry ? '• Exp: '+v.expiry : ''}</span></div>`).join('')}
+            ${p.variants.map(v => `<div class="p-2 bg-white border rounded-lg"><b>${esc(v.size)}</b>: ${fmtQty(v.stock)} <span class="block text-[10px] text-slate-400">SKU: ${esc(v.sku)} ${v.expiry ? '• Exp: '+v.expiry : ''}</span></div>`).join('')}
           </div>
         </div>`;
     }
 
-    /* ---------------- CUSTOMERS & BUSINESS ACCOUNTS ---------------- */
+    /* ---------------- CUSTOMERS & LOYALTY TABLE ---------------- */
     function renderCustomersTable() {
       const tb = document.getElementById('cu-body');
       if (!tb) return;
@@ -2592,25 +2796,31 @@
       const map = {};
       sales.forEach(s => {
         const key = (s.customerPhone && s.customerPhone !== 'N/A') ? s.customerPhone : s.customerName;
-        if (!map[key]) map[key] = { name: s.customerName, phone: s.customerPhone, orders: 0, total: 0, paid: 0, last: s.date };
+        if (!map[key]) map[key] = { name: s.customerName, phone: s.customerPhone, orders: 0, total: 0, paid: 0, earned: 0, redeemed: 0, last: s.date };
         map[key].orders++;
         map[key].total += Math.max(0, num(s.grandTotal) - num(s.returnedValue));
         map[key].paid += num(s.paidAmount);
+        map[key].earned += num(s.pointsEarned);
+        map[key].redeemed += num(s.pointsRedeemed);
       });
       const list = Object.values(map).filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q));
-      tb.innerHTML = list.map((c, idx) => `
+      tb.innerHTML = list.map((c, idx) => {
+        const pts = Math.max(0, c.earned - c.redeemed);
+        return `
         <tr>
           <td class="p-3">${idx+1}</td>
           <td class="p-3 font-bold">${esc(c.name)}</td>
-          <td class="p-3">${esc(c.phone)}</td>
+          <td class="p-3 font-mono">${esc(c.phone)}</td>
           <td class="p-3 text-center">${c.orders}</td>
           <td class="p-3 text-right font-bold">৳${fmt(c.total)}</td>
-          <td class="p-3 text-right text-emerald-700">৳${fmt(c.paid)}</td>
+          <td class="p-3 text-center"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">${pts} pts</span></td>
           <td class="p-3 text-right text-rose-600 font-bold">৳${fmt(Math.max(0, c.total - c.paid))}</td>
           <td class="p-3">${new Date(c.last).toLocaleDateString('en-GB')}</td>
-        </tr>`).join('');
+        </tr>`;
+      }).join('');
     }
 
+    /* ---------------- BUSINESS ACCOUNTS ---------------- */
     let currentBizSub = 'summary';
     function openBizSub(sub) {
       currentBizSub = sub;
@@ -2647,13 +2857,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
               <select id="pur-prod" onchange="updatePurSizes()" class="px-3 py-2 border rounded-xl">${products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>
               <select id="pur-size" class="px-3 py-2 border rounded-xl"></select>
-              <input id="pur-qty" type="number" min="1" value="10" placeholder="Qty" class="px-3 py-2 border rounded-xl font-bold">
+              <input id="pur-qty" type="number" step="0.001" min="0.1" value="10" placeholder="Qty" class="px-3 py-2 border rounded-xl font-bold">
               <input id="pur-cost" type="number" min="0" placeholder="Unit Cost" class="px-3 py-2 border rounded-xl font-bold">
               <button onclick="savePurchaseRecord()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl font-bold">Add Stock & Save</button>
             </div>
             <table class="w-full text-left text-xs border-t">
               <thead class="bg-slate-50"><tr><th class="p-2">Date</th><th class="p-2">Product</th><th class="p-2">Pack</th><th class="p-2 text-right">Qty</th><th class="p-2 text-right">Total Cost</th></tr></thead>
-              <tbody>${purchases.map(p => `<tr class="border-t"><td class="p-2">${toLocalYMD(p.date)}</td><td class="p-2 font-bold">${esc(p.productName)}</td><td class="p-2">${esc(p.size)}</td><td class="p-2 text-right">${p.qty}</td><td class="p-2 text-right font-bold">৳${fmt(p.total)}</td></tr>`).join('')}</tbody>
+              <tbody>${purchases.map(p => `<tr class="border-t"><td class="p-2">${toLocalYMD(p.date)}</td><td class="p-2 font-bold">${esc(p.productName)}</td><td class="p-2">${esc(p.size)}</td><td class="p-2 text-right">${fmtQty(p.qty)}</td><td class="p-2 text-right font-bold">৳${fmt(p.total)}</td></tr>`).join('')}</tbody>
             </table>
           </div>`;
         updatePurSizes();
@@ -2704,7 +2914,7 @@
       const cost = num(document.getElementById('pur-cost').value);
       if (!p || qty <= 0) return;
       const v = p.variants.find(x => x.size === size);
-      if (v) v.stock = num(v.stock) + qty;
+      if (v) v.stock = Number((num(v.stock) + qty).toFixed(3));
       p.buyPrice = cost;
       saveProducts(); window.cloudSaveProduct(p);
       const rec = { id: 'P' + Date.now(), kind: 'purchase', date: new Date().toISOString(), productName: p.name, size, qty, total: qty * cost };
@@ -2758,7 +2968,7 @@
     function closeBulkUpload() { document.getElementById('rdbk-modal').classList.add('hidden'); }
     function downloadBulkTemplate() {
       const rows = [
-        { 'Product Name': 'Basmati Rice', 'Category': 'Grocery & Oil', 'Brand': 'Pran', 'Buy Price': 110, 'Sell Price': 130, 'Size': '1kg', 'Stock': 25, 'Barcode': '', 'Expiry Date': '2027-05-01' },
+        { 'Product Name': 'Loose Chinigura Rice', 'Category': 'Loose Grains & Spices', 'Brand': 'Loose', 'Buy Price': 115, 'Sell Price': 135, 'Size': '1kg (Loose)', 'Stock': 100, 'Barcode': '10005', 'Expiry Date': '2027-05-01' },
         { 'Product Name': 'Luxury Soap', 'Category': 'Cosmetics & Care', 'Brand': 'Lux', 'Buy Price': 45, 'Sell Price': 55, 'Size': '100g', 'Stock': 40, 'Barcode': '', 'Expiry Date': '2028-01-01' }
       ];
       const ws = XLSX.utils.json_to_sheet(rows);
@@ -2828,13 +3038,12 @@
       document.getElementById('dash-total-revenue').innerText = `৳ ${fmt(allRev)}`;
       document.getElementById('dash-total-orders').innerText = `${sales.length} total memos`;
       document.getElementById('dash-stock-value').innerText = `৳ ${fmt(stockCost)}`;
-      document.getElementById('dash-stock-pieces').innerText = `${products.reduce((a, p) => a + getProductTotalStock(p), 0)} units in stock`;
+      document.getElementById('dash-stock-pieces').innerText = `${fmtQty(products.reduce((a, p) => a + getProductTotalStock(p), 0))} units in stock`;
       document.getElementById('dash-total-due').innerText = `৳ ${fmt(totDue)}`;
       document.getElementById('dash-low-stock').innerText = lowCnt;
       document.getElementById('dash-exp-stock').innerText = expCnt;
       document.getElementById('dash-cash-balance').innerText = `৳ ${fmt(cash)}`;
 
-      // Mobile overview sync
       document.getElementById('mo-sales').innerText = `৳ ${fmt(tCol)}`;
       document.getElementById('mo-profit').innerText = `৳ ${fmt(tProfit)}`;
       document.getElementById('mo-due').innerText = `৳ ${fmt(totDue)}`;
@@ -2874,8 +3083,10 @@
       document.getElementById('set-shop-tagline').value = shopConfig.tagline;
       document.getElementById('set-shop-address').value = shopConfig.address;
       document.getElementById('set-shop-phone').value = shopConfig.phone;
+      document.getElementById('set-loyalty-earn-rate').value = shopConfig.loyaltySpendPerPoint || 100;
+      document.getElementById('set-loyalty-redeem-val').value = shopConfig.loyaltyPointValue || 1;
+      document.getElementById('set-scale-prefixes').value = shopConfig.scalePrefixes || '20,21,22';
       document.getElementById('set-default-printer').value = shopConfig.defaultPrinter;
-      document.getElementById('set-shop-website').value = shopConfig.website || '';
       document.getElementById('set-shop-policy').value = shopConfig.policy;
       renderLogoPreview();
       const m = document.getElementById('settings-modal');
@@ -2897,8 +3108,10 @@
       shopConfig.tagline = document.getElementById('set-shop-tagline').value.trim();
       shopConfig.address = document.getElementById('set-shop-address').value.trim();
       shopConfig.phone = document.getElementById('set-shop-phone').value.trim();
+      shopConfig.loyaltySpendPerPoint = Math.max(1, num(document.getElementById('set-loyalty-earn-rate').value));
+      shopConfig.loyaltyPointValue = Math.max(0.1, num(document.getElementById('set-loyalty-redeem-val').value));
+      shopConfig.scalePrefixes = document.getElementById('set-scale-prefixes').value.trim() || '20,21,22';
       shopConfig.defaultPrinter = document.getElementById('set-default-printer').value;
-      shopConfig.website = document.getElementById('set-shop-website').value.trim();
       shopConfig.policy = document.getElementById('set-shop-policy').value.trim();
       if (pendingLogo !== undefined) shopConfig.logo = pendingLogo;
       localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(shopConfig));
@@ -2978,10 +3191,48 @@
       el.className = `${bg} text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg`;
       el.innerText = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 2500);
+      setTimeout(() => el.remove(), 2600);
     }
 
-    // Keyboard Shortcuts
+    function switchTab(tabId) {
+      ['home', 'pos', 'tags', 'inventory', 'plist', 'categories', 'reports', 'customers', 'biz', 'tax', 'dashboard'].forEach(id => {
+        document.getElementById('view-' + id)?.classList.add('hidden');
+      });
+      document.getElementById('view-' + tabId)?.classList.remove('hidden');
+      document.querySelectorAll('#m-nav .mn').forEach(b => b.classList.toggle('on', b.dataset.tab === tabId));
+
+      if (tabId === 'pos') renderPosCatalog();
+      if (tabId === 'inventory') renderInventory();
+      if (tabId === 'plist') renderProductListTable();
+      if (tabId === 'categories') renderCategoriesPage();
+      if (tabId === 'reports') renderSalesReportView();
+      if (tabId === 'customers') renderCustomersTable();
+      if (tabId === 'tags') { populateTagProductDropdown(true); updateTagPreview(); }
+      if (tabId === 'tax') document.getElementById('tax-default').value = shopConfig.defaultTax || 0;
+      if (tabId === 'dashboard') updateDashboard();
+      lucide.createIcons();
+    }
+
+    document.getElementById('pb-menu').addEventListener('click', (e) => {
+      const gb = e.target.closest('.pb-gb');
+      if (gb) { gb.parentElement.classList.toggle('open'); return; }
+      const btn = e.target.closest('[data-t]');
+      if (!btn) return;
+      const t = btn.dataset.t;
+      document.querySelectorAll('#pb-menu .on').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+
+      if (t === 'findsize') return openSizeFinder();
+      if (t === 'returns') return openReturnModal();
+      if (t === 'due') return openDueModal();
+      if (t === 'addprod') return openAddProductModal();
+      if (t === 'bulkupload') return openBulkUpload();
+      if (t === 'users') return openUsersModal();
+      if (t === 'settings') return openSettingsModal();
+      if (t.startsWith('biz_')) return openBizSub(t.replace('biz_', ''));
+      switchTab(t);
+    });
+
     window.addEventListener('keydown', (e) => {
       if (!document.getElementById('login-screen').classList.contains('hidden')) return;
       if (e.key === 'F2') { e.preventDefault(); switchTab('pos'); document.getElementById('pos-barcode-input').focus(); }
@@ -2989,7 +3240,6 @@
       if (e.key === 'F9') { e.preventDefault(); if (!document.getElementById('view-pos').classList.contains('hidden')) processCheckout(); }
     });
 
-    // Mobile Tiles Build
     function buildMobileTiles() {
       const tiles = [
         ['POS Counter', 'shopping-cart', () => switchTab('pos')],
@@ -2997,8 +3247,8 @@
         ['Add Product', 'plus-circle', () => openAddProductModal()],
         ['Barcode Tags', 'tag', () => switchTab('tags')],
         ['Sales Reports', 'file-text', () => switchTab('reports')],
+        ['Customers & Points', 'award', () => switchTab('customers')],
         ['Due Book', 'book-open', () => openDueModal()],
-        ['Return Item', 'undo-2', () => openReturnModal()],
         ['Price Check', 'search', () => openSizeFinder()]
       ];
       document.getElementById('m-tiles').innerHTML = tiles.map((t, i) => `
@@ -3009,7 +3259,6 @@
       window.mobileTileRun = (i) => tiles[i][2]();
     }
 
-    // Boot
     window.addEventListener('DOMContentLoaded', () => {
       applyShopConfigUI();
       initReportsDateInputs();
