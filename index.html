@@ -1228,133 +1228,131 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-[110] flex flex-col gap-2 pointer-events-none no-print"></div>
   <style id="dynamic-print-style"></style>
 
-  <!-- ==================== FIREBASE MODULE ==================== -->
   <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCEL_o1hGj3WV6CK2hwDBo6zZEWQYnjt5o",
-      authDomain: "supershop-pos-568b2.firebaseapp.com",
-      projectId: "supershop-pos-568b2",
-      storageBucket: "supershop-pos-568b2.firebasestorage.app",
-      messagingSenderId: "360102485362",
-      appId: "1:360102485362:web:2779ddc591a8bd95a511eb",
-      measurementId: "G-HPCZ8ZC05D"
-    };
+  const firebaseConfig = {
+    apiKey: "AIzaSyCEL_o1hGj3WV6CK2hwDBo6zZEWQYnjt5o",
+    authDomain: "supershop-pos-568b2.firebaseapp.com",
+    projectId: "supershop-pos-568b2",
+    storageBucket: "supershop-pos-568b2.firebasestorage.app",
+    messagingSenderId: "360102485362",
+    appId: "1:360102485362:web:2779ddc591a8bd95a511eb",
+    measurementId: "G-HPCZ8ZC05D"
+  };
 
-    const COL_PRODUCTS = 'supershop_products';
-    const COL_SALES    = 'supershop_sales';
-    const COL_SETTINGS = 'supershop_settings';
-    const COL_USERS    = 'supershop_users';
-    const COL_BIZ      = 'supershop_biz';
+  const COL_PRODUCTS = 'supershop_products';
+  const COL_SALES    = 'supershop_sales';
+  const COL_SETTINGS = 'supershop_settings';
+  const COL_USERS    = 'supershop_users';
+  const COL_BIZ      = 'supershop_biz';
 
-    const fbApp = initializeApp(firebaseConfig);
-    const db = getFirestore(fbApp);
-    const auth = getAuth(fbApp);
-    let unsubscribers = [];
-    const clean = (o) => JSON.parse(JSON.stringify(o));
+  const fbApp = initializeApp(firebaseConfig);
+  const db = getFirestore(fbApp);
+  const auth = getAuth(fbApp);
+  let unsubscribers = [];
+  const clean = (o) => JSON.parse(JSON.stringify(o));
 
-    function setCloudBadge(online, text) {
-      const b = document.getElementById('firebase-cloud-status');
-      if (!b) return;
-      b.className = online
-        ? "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800"
-        : "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-800";
-      b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse"></span><span>${text}</span>`;
-    }
+  function setCloudBadge(online, text) {
+    const b = document.getElementById('firebase-cloud-status');
+    if (!b) return;
+    b.className = online
+      ? "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800"
+      : "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-800";
+    b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse"></span><span>${text}</span>`;
+  }
 
-    onAuthStateChanged(auth, async (user) => {
-      unsubscribers.forEach(u => { try { u(); } catch (e) {} });
-      unsubscribers = [];
+  const onErr = (name) => (err) => {
+    console.warn(name + ' listener:', err.code);
+    setCloudBadge(false, err.code === 'permission-denied' ? 'No Permission' : 'Offline Mode');
+  };
 
-      if (window.onAuthChanged) window.onAuthChanged(user);
-      if (!user) return;
+  onAuthStateChanged(auth, async (user) => {
+    unsubscribers.forEach(u => { try { u(); } catch (e) {} });
+    unsubscribers = [];
 
-      try {
-        const ownerRef = doc(db, COL_SETTINGS, 'owner');
-        const ownerSnap = await getDoc(ownerRef);
-        if (!ownerSnap.exists()) {
-          await setDoc(ownerRef, { uid: user.uid, email: user.email, createdAt: new Date().toISOString() });
-          window.setUserRole('owner', {});
-        } else if (ownerSnap.data().uid === user.uid) {
-          window.setUserRole('owner', {});
-        } else {
-          unsubscribers.push(onSnapshot(doc(db, COL_USERS, user.uid), (snap) => {
-            const d = snap.exists() ? snap.data() : null;
-            if (!d || d.removed || d.active === false) {
-              signOut(auth);
-              window.onAuthChanged(null, 'Your account is not authorized or has been disabled.');
-              return;
-            }
-            window.setUserRole('staff', d.perms || {});
-          }));
-        }
-      } catch (e) {
+    if (window.onAuthChanged) window.onAuthChanged(user);
+    if (!user) return;
+
+    try {
+      const ownerRef = doc(db, COL_SETTINGS, 'owner');
+      const ownerSnap = await getDoc(ownerRef);
+      if (!ownerSnap.exists()) {
+        await setDoc(ownerRef, { uid: user.uid, email: user.email, createdAt: new Date().toISOString() });
+        window.setUserRole('owner', {});
+      } else if (ownerSnap.data().uid === user.uid) {
+        window.setUserRole('owner', {});
+      } else {
+        unsubscribers.push(onSnapshot(doc(db, COL_USERS, user.uid), (snap) => {
+          const d = snap.exists() ? snap.data() : null;
+          if (!d || d.removed || d.active === false) {
+            signOut(auth);
+            window.onAuthChanged(null, 'Your account is not authorized or has been disabled.');
+            return;
+          }
+          window.setUserRole('staff', d.perms || {});
+        }, onErr('user')));
+      }
+    } catch (e) {
       console.warn('Role check failed', e);
       window.setUserRole('staff', {});
     }
 
-    const onErr = (name) => (err) => {
-      console.warn(name + ' listener:', err.code);
-      setCloudBadge(false, err.code === 'permission-denied' ? 'No Permission' : 'Offline Mode');
-    };
-    // products
-      unsubscribers.push(onSnapshot(collection(db, COL_PRODUCTS), { includeMetadataChanges: true }, (snap) => {
-        /* ...আগের code একই... */
-      }, onErr('products')));
+    unsubscribers.push(onSnapshot(collection(db, COL_PRODUCTS), { includeMetadataChanges: true }, (snap) => {
+      setCloudBadge(!snap.metadata.fromCache, snap.metadata.fromCache ? 'Offline Mode' : 'Cloud Synced');
+      if (!snap.empty) window.syncProductsFromCloud(snap.docs.map(d => d.data()));
+      else if (!snap.metadata.fromCache && window.products.length) window.products.forEach(p => window.cloudSaveProduct(p));
+    }, onErr('products')));
 
-    // sales
-      unsubscribers.push(onSnapshot(collection(db, COL_SALES), (snap) => {
-        if (!snap.empty) window.syncSalesFromCloud(snap.docs.map(d => d.data()));
-      }, onErr('sales')));
+    unsubscribers.push(onSnapshot(collection(db, COL_SALES), (snap) => {
+      if (!snap.empty) window.syncSalesFromCloud(snap.docs.map(d => d.data()));
+    }, onErr('sales')));
 
-    // biz
-      unsubscribers.push(onSnapshot(collection(db, COL_BIZ), (snap) => {
-        if (!snap.empty) window.syncBizFromCloud(snap.docs.map(d => d.data()));
-      }, onErr('biz')));
+    unsubscribers.push(onSnapshot(collection(db, COL_BIZ), (snap) => {
+      if (!snap.empty) window.syncBizFromCloud(snap.docs.map(d => d.data()));
+    }, onErr('biz')));
 
-    // shop settings
-      unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'shop'), (snap) => {
-        if (snap.exists()) window.syncShopConfigFromCloud(snap.data());
-      }, onErr('shop')));
+    unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'shop'), (snap) => {
+      if (snap.exists()) window.syncShopConfigFromCloud(snap.data());
+    }, onErr('shop')));
 
-    // tags settings
-      unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'tags'), (snap) => {
-        if (snap.exists()) window.syncTagConfigFromCloud(snap.data());
-      }, onErr('tags')));
+    unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'tags'), (snap) => {
+      if (snap.exists()) window.syncTagConfigFromCloud(snap.data());
+    }, onErr('tags')));
+  });
 
-    window.appLogin = async (email, password) => {
-      try { await signInWithEmailAndPassword(auth, email, password); return { ok: true }; }
-      catch (e) { return { ok: false, message: 'Invalid email or password.' }; }
-    };
-    window.appLogout = () => signOut(auth);
-    window.appResetPassword = async (email) => {
-      try { await sendPasswordResetEmail(auth, email); return { ok: true }; }
-      catch (e) { return { ok: false, message: e.message }; }
-    };
+  window.appLogin = async (email, password) => {
+    try { await signInWithEmailAndPassword(auth, email, password); return { ok: true }; }
+    catch (e) { return { ok: false, message: 'Invalid email or password.' }; }
+  };
+  window.appLogout = () => signOut(auth);
+  window.appResetPassword = async (email) => {
+    try { await sendPasswordResetEmail(auth, email); return { ok: true }; }
+    catch (e) { return { ok: false, message: e.message }; }
+  };
 
-    window.cloudSaveProduct = (p) => auth.currentUser && setDoc(doc(db, COL_PRODUCTS, String(p.id)), clean(p)).catch(() => {});
-    window.cloudDeleteProduct = (id) => auth.currentUser && deleteDoc(doc(db, COL_PRODUCTS, String(id))).catch(() => {});
-    window.cloudSaveSale = (s) => auth.currentUser && setDoc(doc(db, COL_SALES, String(s.id)), clean(s)).catch(() => {});
-    window.cloudDeleteSale = (id) => auth.currentUser && deleteDoc(doc(db, COL_SALES, String(id))).catch(() => {});
-    window.cloudSaveShopConfig = (c) => auth.currentUser && setDoc(doc(db, COL_SETTINGS, 'shop'), clean(c)).catch(() => {});
-    window.cloudSaveTagConfig = (t) => auth.currentUser && setDoc(doc(db, COL_SETTINGS, 'tags'), clean(t)).catch(() => {});
-    window.cloudSaveBiz = (b) => auth.currentUser && setDoc(doc(db, COL_BIZ, String(b.id)), clean(b)).catch(() => {});
-    window.cloudDeleteBiz = (id) => auth.currentUser && deleteDoc(doc(db, COL_BIZ, String(id))).catch(() => {});
+  window.cloudSaveProduct = (p) => auth.currentUser && setDoc(doc(db, COL_PRODUCTS, String(p.id)), clean(p)).catch(() => {});
+  window.cloudDeleteProduct = (id) => auth.currentUser && deleteDoc(doc(db, COL_PRODUCTS, String(id))).catch(() => {});
+  window.cloudSaveSale = (s) => auth.currentUser && setDoc(doc(db, COL_SALES, String(s.id)), clean(s)).catch(() => {});
+  window.cloudDeleteSale = (id) => auth.currentUser && deleteDoc(doc(db, COL_SALES, String(id))).catch(() => {});
+  window.cloudSaveShopConfig = (c) => auth.currentUser && setDoc(doc(db, COL_SETTINGS, 'shop'), clean(c)).catch(() => {});
+  window.cloudSaveTagConfig = (t) => auth.currentUser && setDoc(doc(db, COL_SETTINGS, 'tags'), clean(t)).catch(() => {});
+  window.cloudSaveBiz = (b) => auth.currentUser && setDoc(doc(db, COL_BIZ, String(b.id)), clean(b)).catch(() => {});
+  window.cloudDeleteBiz = (id) => auth.currentUser && deleteDoc(doc(db, COL_BIZ, String(id))).catch(() => {});
 
-    window.fbCreateStaffUser = async (name, email, pass, perms) => {
-      const sec = getApps().find(a => a.name === 'sec') || initializeApp(firebaseConfig, 'sec');
-      const secAuth = getAuth(sec);
-      const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
-      const uid = cred.user.uid;
-      await signOut(secAuth);
-      await setDoc(doc(db, COL_USERS, uid), { uid, name, email, perms, active: true, removed: false, createdAt: new Date().toISOString() });
-    };
-    window.fbListenUsers = (cb) => onSnapshot(collection(db, COL_USERS), (snap) => cb(snap.docs.map(d => d.data())));
-    window.fbUpdateUser = (uid, data) => setDoc(doc(db, COL_USERS, uid), data, { merge: true });
-  </script>
+  window.fbCreateStaffUser = async (name, email, pass, perms) => {
+    const sec = getApps().find(a => a.name === 'sec') || initializeApp(firebaseConfig, 'sec');
+    const secAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
+    const uid = cred.user.uid;
+    await signOut(secAuth);
+    await setDoc(doc(db, COL_USERS, uid), { uid, name, email, perms, active: true, removed: false, createdAt: new Date().toISOString() });
+  };
+  window.fbListenUsers = (cb) => onSnapshot(collection(db, COL_USERS), (snap) => cb(snap.docs.map(d => d.data())));
+  window.fbUpdateUser = (uid, data) => setDoc(doc(db, COL_USERS, uid), data, { merge: true });
+</script>
 
   <!-- ==================== CORE SUPERSHOP APPLICATION ENGINE ==================== -->
   <script>
