@@ -227,6 +227,7 @@
           <button type="button" class="pb-kid" data-t="bulkupload" data-perm="inventory_edit">Bulk Upload (Excel)</button>
           <button type="button" class="pb-kid" data-t="categories" data-perm="inventory">Categories</button>
           <button type="button" class="pb-kid" data-t="tags" data-perm="tags">Barcode Price Tags</button>
+          <button type="button" class="pb-kid" onclick="openScaleExport()">Scale PLU Export (Excel)</button>
         </div>
       </div>
 
@@ -1228,7 +1229,10 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-[110] flex flex-col gap-2 pointer-events-none no-print"></div>
   <style id="dynamic-print-style"></style>
 
-  <script type="module">
+  <!-- ==================== FIREBASE MODULE ==================== -->
+  <!-- ==================== FIREBASE MODULE (FIXED) ==================== -->
+<!-- পুরোনো <script type="module"> ... </script> পুরো ব্লকটা মুছে এইটা বসান -->
+<script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
   import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -1276,6 +1280,7 @@
     if (window.onAuthChanged) window.onAuthChanged(user);
     if (!user) return;
 
+    // ---- Role check (owner / staff) ----
     try {
       const ownerRef = doc(db, COL_SETTINGS, 'owner');
       const ownerSnap = await getDoc(ownerRef);
@@ -1293,36 +1298,42 @@
             return;
           }
           window.setUserRole('staff', d.perms || {});
-        }, onErr('user')));
+        }));
       }
     } catch (e) {
       console.warn('Role check failed', e);
       window.setUserRole('staff', {});
     }
 
+    // ---- Realtime listeners ----
+    // products
     unsubscribers.push(onSnapshot(collection(db, COL_PRODUCTS), { includeMetadataChanges: true }, (snap) => {
-      setCloudBadge(!snap.metadata.fromCache, snap.metadata.fromCache ? 'Offline Mode' : 'Cloud Synced');
+      setCloudBadge(true, snap.metadata.fromCache ? 'Offline Cache' : 'Cloud Synced');
       if (!snap.empty) window.syncProductsFromCloud(snap.docs.map(d => d.data()));
-      else if (!snap.metadata.fromCache && window.products.length) window.products.forEach(p => window.cloudSaveProduct(p));
     }, onErr('products')));
 
+    // sales
     unsubscribers.push(onSnapshot(collection(db, COL_SALES), (snap) => {
       if (!snap.empty) window.syncSalesFromCloud(snap.docs.map(d => d.data()));
     }, onErr('sales')));
 
+    // biz
     unsubscribers.push(onSnapshot(collection(db, COL_BIZ), (snap) => {
       if (!snap.empty) window.syncBizFromCloud(snap.docs.map(d => d.data()));
     }, onErr('biz')));
 
+    // shop settings
     unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'shop'), (snap) => {
       if (snap.exists()) window.syncShopConfigFromCloud(snap.data());
     }, onErr('shop')));
 
+    // tags settings
     unsubscribers.push(onSnapshot(doc(db, COL_SETTINGS, 'tags'), (snap) => {
       if (snap.exists()) window.syncTagConfigFromCloud(snap.data());
     }, onErr('tags')));
-  });
+  }); // <-- এই লাইনটাই আগে ছিল না
 
+  // ---- Auth helpers (callback এর বাইরে, যাতে লগইনের আগেই পাওয়া যায়) ----
   window.appLogin = async (email, password) => {
     try { await signInWithEmailAndPassword(auth, email, password); return { ok: true }; }
     catch (e) { return { ok: false, message: 'Invalid email or password.' }; }
@@ -1333,6 +1344,7 @@
     catch (e) { return { ok: false, message: e.message }; }
   };
 
+  // ---- Cloud save / delete ----
   window.cloudSaveProduct = (p) => auth.currentUser && setDoc(doc(db, COL_PRODUCTS, String(p.id)), clean(p)).catch(() => {});
   window.cloudDeleteProduct = (id) => auth.currentUser && deleteDoc(doc(db, COL_PRODUCTS, String(id))).catch(() => {});
   window.cloudSaveSale = (s) => auth.currentUser && setDoc(doc(db, COL_SALES, String(s.id)), clean(s)).catch(() => {});
@@ -1342,6 +1354,7 @@
   window.cloudSaveBiz = (b) => auth.currentUser && setDoc(doc(db, COL_BIZ, String(b.id)), clean(b)).catch(() => {});
   window.cloudDeleteBiz = (id) => auth.currentUser && deleteDoc(doc(db, COL_BIZ, String(id))).catch(() => {});
 
+  // ---- Staff user management ----
   window.fbCreateStaffUser = async (name, email, pass, perms) => {
     const sec = getApps().find(a => a.name === 'sec') || initializeApp(firebaseConfig, 'sec');
     const secAuth = getAuth(sec);
@@ -3275,6 +3288,108 @@
       if (window.innerWidth < 768) switchTab('home');
       lucide.createIcons();
     });
+    /* ================= WEIGHT SCALE PLU EXPORT (EXCEL / CSV) ================= */
+    function getScalePluRows(scope, nameLen) {
+      const prefix = String(shopConfig.scalePrefixes || '20').split(',')[0].trim();
+      const rows = [];
+      products.forEach(p => (p.variants || []).forEach(v => {
+        const sku = String(v.sku || '').trim();
+        const isScale = /^\d{5}$/.test(sku) || String(v.size).toLowerCase().includes('loose');
+        if (scope === 'scale' && !isScale) return;
+        if (scope === 'plu5' && !/^\d{5}$/.test(sku)) return;
+        let shelf = '';
+        if (v.expiry) shelf = Math.max(0, Math.ceil((new Date(v.expiry) - new Date()) / 86400000));
+        const name = String(p.name).replace(/\s*\(Scale PLU\)/i, '').trim();
+        rows.push({
+          'PLU': /^\d+$/.test(sku) ? Number(sku) : sku,
+          'Product Name': nameLen > 0 ? name.slice(0, nameLen) : name,
+          'Unit Price (Tk/Kg)': num(p.sellPrice),
+          'Unit': 'kg',
+          'Barcode Prefix': prefix,
+          'Shelf Life (Days)': shelf,
+          'Category': p.category || '',
+          'Stock (Kg)': num(v.stock)
+        });
+      }));
+      rows.sort((a, b) => num(a['PLU']) - num(b['PLU']));
+      return rows;
+    }
+ 
+    function openScaleExport() {
+      let m = document.getElementById('scale-export-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'scale-export-modal';
+        m.className = 'fixed inset-0 z-50 bg-slate-900/70 hidden items-center justify-center p-4 overflow-y-auto no-print';
+        m.innerHTML = `
+          <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl text-xs space-y-3 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b">
+              <h3 class="text-base font-bold">Weight Scale PLU Export</h3>
+              <button onclick="closeScaleExport()" class="px-3 py-1 border rounded-lg font-bold">Close</button>
+            </div>
+            <p class="text-slate-600">Weight machine-e (label/barcode scale) PLU upload korar jonno Excel / CSV file download korun.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold mb-1">Kon item gulo:</label>
+                <select id="se-scope" onchange="renderScaleExportPreview()" class="w-full px-3 py-2 border rounded-xl font-semibold">
+                  <option value="scale">Loose / Scale items (recommended)</option>
+                  <option value="plu5">Shudhu 5-digit PLU items</option>
+                  <option value="all">Sob item</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">Name max length:</label>
+                <input type="number" id="se-namelen" value="24" min="0" max="60" oninput="renderScaleExportPreview()" class="w-full px-3 py-2 border rounded-xl font-mono font-bold">
+                <span class="text-[10px] text-slate-400">0 = kete debe na</span>
+              </div>
+            </div>
+            <div id="se-preview" class="border rounded-xl overflow-auto max-h-64"></div>
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t">
+              <button onclick="downloadScaleExport('csv')" class="px-4 py-2 border border-slate-300 rounded-xl font-bold">Download CSV</button>
+              <button onclick="downloadScaleExport('xlsx')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold">Download Excel (.xlsx)</button>
+            </div>
+            <div class="text-[10px] text-slate-500">Tip: Machine-er software-e import korar somoy column mapping milay nin (PLU, Name, Unit Price). Barcode format: PP + PLU(5) + Weight(5) + Check.</div>
+          </div>`;
+        document.body.appendChild(m);
+      }
+      m.classList.remove('hidden'); m.classList.add('flex');
+      renderScaleExportPreview();
+    }
+    function closeScaleExport() {
+      const m = document.getElementById('scale-export-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function renderScaleExportPreview() {
+      const rows = getScalePluRows(document.getElementById('se-scope').value, num(document.getElementById('se-namelen').value));
+      const box = document.getElementById('se-preview');
+      if (!rows.length) {
+        box.innerHTML = '<div class="p-6 text-center text-slate-400">Kono scale item paoa jayni. Product-er pack size-e "1kg (Loose)" din ba 5-digit PLU barcode din.</div>';
+        return;
+      }
+      const cols = Object.keys(rows[0]);
+      box.innerHTML = `<table class="w-full text-left"><thead class="bg-slate-50 sticky top-0"><tr>${cols.map(c => `<th class="p-2 font-semibold">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(r => `<tr class="border-t">${cols.map(c => `<td class="p-2">${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <div class="p-2 text-slate-500 border-t">${rows.length} ti item</div>`;
+    }
+    function downloadScaleExport(type) {
+      const rows = getScalePluRows(document.getElementById('se-scope').value, num(document.getElementById('se-namelen').value));
+      if (!rows.length) return showToast('Export korar moto item nai!', 'warning');
+      const stamp = toLocalYMD(new Date());
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [{ wch: 8 }, { wch: 28 }, { wch: 18 }, { wch: 6 }, { wch: 14 }, { wch: 16 }, { wch: 22 }, { wch: 10 }];
+      if (type === 'csv') {
+        const csv = '\uFEFF' + XLSX.utils.sheet_to_csv(ws);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = `scale_plu_${stamp}.csv`;
+        a.click();
+      } else {
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Scale_PLU');
+        XLSX.writeFile(wb, `scale_plu_${stamp}.xlsx`);
+      }
+      showToast(`${rows.length} ti PLU export hoyeche`, 'success');
+    }
   </script>
 </body>
 </html>
